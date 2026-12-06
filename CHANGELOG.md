@@ -1,3 +1,16 @@
+# PDF distribution revision 2 — 2026-12-06
+
+- Documentation-only packaging revision of v5.8; no new paired software tag.
+- Keep README.md, CHANGELOG.md, LICENSE, and the PDF only.
+- Preserve the original configuration verbatim inside README.md, with extraction
+  and SHA-256 verification instructions; all 74 assignments remain unchanged.
+- Reconcile the App Store requirement (tvOS 13) with the historic build-target
+  value in the v5.7 entry; distinguish reported controller behavior and targets
+  from tested results.
+- Improve PDF navigation, metadata, configuration readability, transfer verification,
+  and recovery guidance. No on-device validation was performed.
+- Retain all five historical releases unchanged below.
+
 # 5.8 - 2026-10-29
 
   - v5.8: lockstep release with retroarch-configs v5.8; retroarch.cfg 74
