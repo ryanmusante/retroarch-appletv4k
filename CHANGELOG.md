@@ -1,3 +1,10 @@
+# PDF distribution revision 3 — 2026-12-06
+
+- Restore the standalone original `retroarch.cfg` (74 assignments, byte-identical).
+- Replace README extraction instructions with direct deployment and checksum verification.
+- Reconcile PDF deployment guidance with the five-file distribution.
+- No configuration changes or new paired software tag.
+
 # PDF distribution revision 2 — 2026-12-06
 
 - Documentation-only packaging revision of v5.8; no new paired software tag.

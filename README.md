@@ -12,10 +12,11 @@
 
 [Download the PDF guide](RetroArch_Apple_TV_4K_v5.8.pdf) · [Release history](CHANGELOG.md) · [License](LICENSE)
 
-This four-file distribution retains the v5.8 baseline. The original
-`retroarch.cfg` is embedded verbatim in [Configuration payload](#configuration-payload)
-below; extract it before following Quick Start. The companion repository is
-separate. No ROMs, BIOS, or companion overrides are included.
+This five-file distribution retains the v5.8 baseline. The original
+[`retroarch.cfg`](retroarch.cfg) is included as a standalone file; verify it
+using [Configuration integrity](#configuration-integrity) before following Quick
+Start. The companion repository is separate. No ROMs, BIOS, or companion
+overrides are included.
 
 ## Quick Start
 
@@ -24,8 +25,7 @@ separate. No ROMs, BIOS, or companion overrides are included.
    Network.
 2. Main Menu → Online Updater → Update Assets, Update Core Info Files,
    Update Databases, Update Slang Shaders.
-3. Extract `retroarch.cfg` from [Configuration payload](#configuration-payload),
-   then upload it to `/config/`
+3. Upload the included [`retroarch.cfg`](retroarch.cfg) to `/config/`
    ([File Transfers](#file-transfers)), then quit and relaunch RetroArch
    — the menu should come back in XMB's Gray Dark theme.
 4. Pair a controller ([Controllers](#controllers)), bind the hotkeys, set
@@ -293,121 +293,17 @@ Bezel — they exceed the A15 GPU budget.
 
 </details>
 
-## Configuration payload
+## Configuration integrity
 
-In a fresh working directory containing this README, run the following
-commands in fish. The first writes `retroarch.cfg`; do not run it over an
-existing personalized configuration. The second verifies the exact original
-file, including its comments and final newline.
+The included [`retroarch.cfg`](retroarch.cfg) is byte-identical to the original
+v5.8 release. Verify its SHA-256 digest from the extracted archive directory:
 
 ```fish
-awk '/^<!-- CFG-BEGIN -->$/{p=1;next} /^<!-- CFG-END -->$/{p=0} p && !/^```/' README.md > retroarch.cfg
 printf '%s  retroarch.cfg\n' 650dc805bdb75b8ce57cd0b81a544f17839e28228577ec3cec0ba0f2cbf28b0a | sha256sum --check
 ```
 
-Expected verification output: `retroarch.cfg: OK`. Alternatively, copy
-only the contents of the block below into a plain UTF-8 text file named
-`retroarch.cfg`, using LF line endings and a final newline.
-
-<!-- CFG-BEGIN -->
-```ini
-# retroarch.cfg v5.8 · Apple TV 4K 3rd Gen (tvOS 27, RetroArch v1.22.x) · 74 keys · paired with retroarch-configs v5.8 · upload to /config/ under the web / WebDAV root, then quit and relaunch; never "Save Current Configuration" before the relaunch
-
-# === Menu / UI ===
-menu_driver = "xmb"
-menu_enable_widgets = "true"
-menu_pause_libretro = "true"
-menu_show_sublabels = "false"
-menu_horizontal_animation = "false"
-menu_show_load_content_animation = "false"
-menu_xmb_animation_horizontal_highlight = "0"
-menu_xmb_animation_move_up_down = "2"
-menu_xmb_animation_opening_main_menu = "0"
-menu_shader_pipeline = "0"
-xmb_menu_color_theme = "20"
-xmb_shadows_enable = "false"
-config_save_on_exit = "false"
-pause_nonactive = "false"
-playlist_compression = "true"
-content_favorites_size = "10"
-content_history_size = "10"
-core_info_cache_enable = "true"
-
-# === Video ===
-video_driver = "metal"
-video_scale_integer = "true"
-aspect_ratio_index = "22"
-video_smooth = "false"
-video_shader_enable = "true"
-video_vsync = "true"
-video_gpu_screenshot = "true"
-video_frame_delay_auto = "true"
-video_threaded = "false"
-video_refresh_rate = "60.000000"
-fps_show = "true"
-video_hdr_enable = "false"
-video_hdr_max_nits = "1000"
-suspend_screensaver_enable = "true"
-
-# === Audio ===
-audio_driver = "coreaudio"
-audio_sync = "true"
-audio_out_rate = "48000"
-audio_resampler_quality = "3"
-audio_latency = "64"
-
-# === Latency / Run Ahead ===
-vrr_runloop_enable = "false"
-preemptive_frames_enable = "false"
-run_ahead_enabled = "false"
-run_ahead_frames = "2"
-run_ahead_secondary_instance = "false"
-run_ahead_hide_warnings = "true"
-fastforward_ratio = "4.0"
-
-# === Input ===
-input_menu_toggle_gamepad_combo = "2"
-input_joypad_driver = "mfi"
-input_auto_game_focus = "0"
-input_overlay_enable = "false"
-input_max_users = "4"
-
-# === Saves / Savestates ===
-savestate_file_compression = "true"
-save_file_compression = "true"
-sort_savefiles_enable = "true"
-sort_savestates_enable = "true"
-autosave_interval = "300"
-block_sram_overwrite = "true"
-savestate_auto_index = "true"
-savestate_auto_save = "true"
-savestate_thumbnail_enable = "false"
-savestate_max_keep = "10"
-rewind_enable = "false"
-
-# === Security ===
-network_cmd_enable = "false"
-network_remote_enable = "false"
-network_on_demand_thumbnails = "false"
-cloud_sync_enable = "false"
-
-# === Null drivers ===
-bluetooth_driver = "null"
-wifi_driver = "null"
-midi_driver = "null"
-record_driver = "null"
-camera_driver = "null"
-location_driver = "null"
-
-# === Netplay ===
-netplay_public_announce = "false"
-netplay_nat_traversal = "false"
-netplay_use_mitm_server = "false"
-
-# === Logging ===
-log_verbosity = "false"
-```
-<!-- CFG-END -->
+Expected output: `retroarch.cfg: OK`. Preserve a copy of the original before
+personalizing it. The checksum applies only to the unmodified baseline.
 
 ## Versioning
 
