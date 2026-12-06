@@ -1,3 +1,19 @@
+# PDF distribution edition 4 — 2026-12-06
+
+Documentation and packaging revision of the supplied v5.8 Apple TV 4K guide. The original 29 October 2026 configuration release is the baseline. The older entries below describe their respective releases.
+
+| Finding | Change in edition 4 |
+| --- | --- |
+| The previous install sequence could lose the uploaded file when the running session saved on quit. | Close content, back up the current file, disable Save Configuration on Quit in the running app, transfer and compare, then relaunch before saving personal settings. |
+| The browser uploader can create a numbered duplicate. | Document the browser rename procedure and provide a WebDAV path with read-back, failure handling and rollback. |
+| Settings recovery and recovery of games or saves were easy to confuse. | Explain the tvOS configuration mirror, map the cache directories and include a single-game restore drill with separate in-game save and save-state checks. |
+| Firmware, playlist filtering and controller claims depended on the core or device. | Specify regional Sega CD firmware and archive dependencies, separate DAT name filtering from content verification, and add checks for the active core, hotkeys, display and controller ports. |
+| Software targets and companion settings were easy to mistake for measured behavior. | Anchor menu and save behavior to RetroArch v1.22.2. Put hardware validation and per-core tuning after a known-good first game. |
+| The old PDF contained a duplicate text header, a missing shortcut character, limited accessibility structure and imprecise source links. | Rebuild the PDF with tagged headings and tables, bookmarks, linked contents and page references, readable source locations, an embedded-font configuration appendix, a printed checksum and the complete license. |
+| The original ZIP included macOS metadata and lacked a bundle manifest. | Ship six purposeful files in one folder and verify the five other release files using SHA256SUMS. |
+
+The global configuration matches the supplied file byte for byte. The appendix reproduces its 74 unique assignments in source order. The fish transfer block was tested with eight local cases covering successful replacement, invalid input, interrupted workflow and read-back errors. LICENSE and the following history are preserved verbatim. Per-core companion files, ROMs and firmware are separate.
+
 # PDF distribution revision 3 — 2026-12-06
 
 - Restore the standalone original `retroarch.cfg` (74 assignments, byte-identical).
