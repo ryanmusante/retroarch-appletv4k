@@ -1,493 +1,567 @@
 # RetroArch on Apple TV 4K
 
-Setup, configuration and recovery for the third-generation Apple TV 4K. Ryan Musante’s v5.8 profile targets tvOS 27. The guide uses RetroArch 1.22.2 menu names. Documentation edition 4 is dated 6 December 2026.
+Setup, configuration and recovery for Apple TV 4K (3rd generation). Ryan Musante · Profile v5.8 · Edition 5 · December 12, 2026.
 
-## Package contents
-
-The ZIP contains five files in the `retroarch-appletv4k-v5.8-edition4/` folder.
-
-| File | Use |
-| --- | --- |
-| [RetroArch_Apple_TV_4K_v5.8_Edition_4.pdf](RetroArch_Apple_TV_4K_v5.8_Edition_4.pdf) | 19-page field guide with bookmarks, a linked contents page and a configuration appendix. |
-| `README.md` | Current installation and recovery instructions, configuration reference and sources. |
-| [CHANGELOG.md](CHANGELOG.md) | [Current packaging changes](CHANGELOG.md#edition-4-package) and dated release history. |
-| [LICENSE](LICENSE) | MIT license for this guide and configuration. |
-| [retroarch.cfg](retroarch.cfg) | Global v5.8 configuration with 74 settings. Install this file at `/config/retroarch.cfg` on the device. |
-
-Supply your own authorized games and required firmware. The optional [companion core profiles](#source-29) are distributed separately.
+**[high]** The US App Store lists [RetroArch 1.22.2](#source-04). The profile targets tvOS 27. **[medium]** Test actual input, timing and saves on your own hardware. See the [review scope](#edition).
 
 ## Start here
 
-| If you are… | Start with… |
+- For a new installation, [play one game](#first-game) with your existing settings first.
+- Before replacing a profile, [protect your data](#backup). The file limits Favorites and History to 10 entries each and switches cloud sync off.
+- To undo a change, [restore the original file](#install) or [recover game progress](#recovery).
+- For an individual term, use the [subject index](#subject-index).
+
+## Package contents
+
+The release ZIP contains five files in `retroarch-appletv4k-v5.8-edition5/`.
+
+| File | Purpose |
 | --- | --- |
-| Setting up a new device | [First launch to first game](#first-game). Test one game before building playlists. |
-| Replacing an existing profile | [Back up the device](#recovery), then [prepare the running configuration](#install) before uploading. |
-| Recovering from a bad upload | [Restore your previous configuration](#rollback) using the off-device copy. |
-| Recovering game progress | [Restore one game](#restore-one-game) and test its in-game save and save state separately. |
+| [RetroArch_Apple_TV_4K_v5.8_Edition_5.pdf](RetroArch_Apple_TV_4K_v5.8_Edition_5.pdf) | 21-page guide with linked contents, sources and index. |
+| `README.md` | Full instructions, copyable fish blocks and settings. |
+| [CHANGELOG.md](CHANGELOG.md) | [Edition 5 changes](CHANGELOG.md#edition-5) and historical releases. |
+| [LICENSE](LICENSE) | Original MIT license. |
+| [retroarch.cfg](retroarch.cfg) | Unmodified global v5.8 profile. [Verify the digest](#verify-the-supplied-configuration) before use. |
 
-<a id="pdf-corrections"></a>
-
-### Using the PDF alongside this README
-
-The PDF and this README cover the same installation. For commands you can copy and paste, use the links below.
-
-| PDF page | Where to look in the README |
-| --- | --- |
-| 4 · File transfer | Use the [complete fish transfer block](#transfer). It checks the supplied configuration directly before contacting the Apple TV. |
-| 15 · Configuration appendix | Run the [configuration check](#verify-the-supplied-configuration) to compare your file with the printed SHA-256 digest. |
-| 19 · Edition notes | The [five-file inventory](#package-contents) above lists the complete distribution. |
-
-<a id="verify-the-extracted-release"></a>
-
-## Verify the supplied configuration
-
-Run this in the extracted folder to compare `retroarch.cfg` with the published v5.8 SHA-256 digest.
+From the download directory, check the release archive for read and CRC errors. Substitute the actual filename if you renamed it. A repository export can use a different name and folder.
 
 ```fish
-echo '650dc805bdb75b8ce57cd0b81a544f17839e28228577ec3cec0ba0f2cbf28b0a  retroarch.cfg' | sha256sum --check
+unzip -t retroarch-appletv4k-v5.8-edition5.zip
 ```
 
-Expected output
-
-```text
-retroarch.cfg: OK
-```
-
-After RetroArch saves your personal settings, verify that configuration against a dated copy of your own file.
-
-To test the ZIP itself for read or CRC errors, run this from the directory containing the download.
-
-```fish
-unzip -t retroarch-appletv4k-v5.8-edition4.zip
-```
+Use your own authorized games and firmware. [Companion profiles](#source-46) are optional and separate.
 
 ## Contents
 
-Choose a topic to jump within this README. The page numbers locate the same topics in the PDF.
-
-| PDF page | Topic |
+| PDF page | Section |
 | --- | --- |
-| 2 | [First launch to first game](#first-game) |
-| 3 | [Replace the global profile](#install) |
-| 4 | [Verify a file transfer](#transfer) |
-| 5 | [Set the data directories](#paths) |
-| 6 | [Back up and restore progress](#recovery) |
-| 7 | [Cartridge and handheld cores](#cartridges) |
-| 8 | [Disc and arcade cores](#discs) |
-| 9 | [Build a playlist](#scan) |
-| 10 | [Controllers and hotkeys](#input) |
-| 11 | [What the profile sets](#profile) |
-| 12 | [TV output and latency](#tuning) |
-| 13 | [Shaders and core overrides](#shaders) |
-| 14 | [Troubleshooting](#troubleshoot) |
-| 15 | [Menu, video and audio](#appendix-a) |
-| 16 | [Input, saves and network](#appendix-b) |
-| 17 | [Platform and implementation sources](#sources-platform) |
-| 18 | [Core and workflow sources](#sources-cores) |
-| 19 | [Edition notes and license](#edition) |
+| 2 | [Play one game first](#first-game) |
+| 3 | [Protect existing data](#backup) |
+| 4 | [Replace or restore a profile](#install) |
+| 5 | [Verify a WebDAV transfer](#transfer) |
+| 6 | [Set the data directories](#paths) |
+| 7 | [Restore one game safely](#recovery) |
+| 8 | [Cartridge and handheld games](#cartridges) |
+| 9 | [Disc and arcade games](#discs) |
+| 10 | [Build a playlist](#scan) |
+| 11 | [Controllers and hotkeys](#input) |
+| 12 | [What the profile changes](#profile) |
+| 13 | [TV output and latency](#tuning) |
+| 14 | [Shaders and core overrides](#shaders) |
+| 15 | [Troubleshooting and reset](#troubleshoot) |
+| 16 | [Menu, video and audio](#appendix-a) |
+| 17 | [Latency, input and saves](#appendix-b) |
+| 18 | [Apple TV and RetroArch](#sources-platform) |
+| 19 | [Cores, settings and tools](#sources-cores) |
+| 20 | [Edition notes and license](#edition) |
+| 21 | [Subject index](#subject-index) |
 
 <a id="quick-start"></a>
+
+<a id="first-game-check"></a>
+
 <a id="first-game"></a>
 
-## First launch to first game
+## Play one game first
 
-Use one small, authorized cartridge game with an in-game save to check the installation before copying your collection.
+Use one small cartridge game with an in-game save. A successful first launch gives you a baseline before you change settings or import a collection.
 
-### 1. Identify the device and app
+### 1. Check the hardware and app
 
-The reference unit is the A15-based, 64 GB Wi-Fi Apple TV 4K (3rd generation, A2737). A2843 is the 128 GB Wi-Fi + Ethernet variant. In tvOS Settings → General → About, record your model and tvOS version. Install RetroArch by Libretro from the App Store.
+Open **Settings → General → About** on Apple TV and record the model and tvOS version. This guide covers both third-generation Apple TV 4K models with the A15 Bionic chip.
 
-### 2. Connect a controller and computer
+| Model | Storage | Network hardware |
+| --- | --- | --- |
+| A2737 | 64 GB | Wi-Fi |
+| A2843 | 128 GB | Wi-Fi and Gigabit Ethernet |
 
-Pair a gamepad in tvOS Settings → Remotes and Devices → Bluetooth. Keep RetroArch in the foreground. On a computer on the same trusted LAN, open the browser address shown by the app. The IP and device-name addresses are two routes to the same web interface.
+Install **RetroArch** by **Libretro** from the App Store. The US listing shows version 1.22.2, dated November 18, 2025, and requires tvOS 13.0 or later. This profile targets tvOS 27. Apple lists tvOS 27.2.1 for this hardware as of the December 12, 2026 review.
 
-### 3. Install the profile, or keep your current one
+### 2. Connect a gamepad and a computer
 
-To install the supplied profile, [prepare the running app](#install), then [transfer and verify the file](#transfer). To keep your existing profile, go straight to [data directories](#paths) and use your current menu shortcut. The App Store listing gives tvOS 13 as its minimum.
+Put the pad in pairing mode. On tvOS 27, hold the TV button on the remote, open **Game Controllers** in Control Center and select the pad. Check the [default menu shortcut](#troubleshoot) or your [custom controls](#input).
 
-### 4. Open one game directly
+Keep RetroArch open on a trusted network. On a computer on that network, open the browser address shown by RetroArch. If the prompt is hidden, use the Apple TV’s current IPv4 address from **Settings → Network**. Read the [network precautions](#backup) before copying files.
 
-Create the [game and firmware folders](#paths), then upload one supported ROM. From Main Menu → Load Core, choose an installed core such as Snes9x. Open Main Menu → Load Content and select the matching game. A playlist and the companion profiles are optional.
+### 3. Choose your settings and launch
 
-### First-game check
+Keep your existing configuration or [back it up](#backup) before installing v5.8. Upload a game you have permission to use into its [game folder](#paths). A ROM is the game image. A core runs it. Some systems also need firmware, often called a BIOS.
 
-Reach the Quick Menu, return to play, make an in-game save, then close the content normally. Reopen the game and load that save from its own menu. If the core supports save states, [test a manual state separately](#recovery) before bulk import.
+Choose **Main Menu → Load Core** and select an installed core such as Snes9x. Choose **Load Content** and open the matching ROM. You can play without a playlist or extra core profiles.
 
-**Terms used in the menus.** A core is the emulator that runs a game. A ROM is a game image. Some cores also require firmware, often called a BIOS. An in-game save stores progress through the game’s own save system. A save state captures a moment in the running emulator.
+> **First-game check**  
+> Open the Quick Menu, resume play and save in the game. Choose **Close Content**, reopen the game and load that save from its own menu. Test a [save state](#recovery) separately if the core supports it.
 
-Sources · [01 Apple TV models](#source-01) · [02 RetroArch on the App Store](#source-02) · [03 RetroArch on iOS and tvOS](#source-03) · [12 Pair game controllers](#source-12)
+**Sources** · [01 Apple TV identification](#source-01) · [02 Technical specifications](#source-02) · [03 Apple release history](#source-03) · [04 US App Store for Apple TV](#source-04) · [05 Libretro on tvOS](#source-05) · [07 Bluetooth on Apple TV](#source-07) · [19 msg_hash_us.h](#source-19)
 
-<a id="install"></a>
+[Contents](#contents) · [Subject index](#subject-index)
 
-## Replace the global profile
+<a id="storage-persistence"></a>
 
-Use this sequence when installing the included file or restoring a personalized configuration. Keep all game content closed until the new settings are active.
+<a id="backup"></a>
 
-### 1. Back up the current setup
+## Protect existing data
 
-If you already play on this device, [copy its web root to a dated folder on the computer](#recovery). At minimum, download `/config/retroarch.cfg` and the active saves and states directories. If a fresh installation has no global file, select Main Menu → Configuration File → Save Current Configuration once, then check that the file exists.
+tvOS can reclaim RetroArch’s cache without warning. That includes games, firmware, playlists, states and in-game saves. Keep a dated copy on a computer you control.
 
-### 2. Turn off automatic saving in the running app
+### Before replacing a working profile
 
-Go to Settings → Configuration → Save Configuration on Quit and switch it off. Do this before putting the new file on the device. The old session still controls what gets written when it exits.
+The supplied file replaces the global configuration. It can change the location of your saves and remove custom bindings. Review the limits before it runs.
 
-### 3. Transfer and compare the exact file
+| Setting in v5.8 | What to protect |
+| --- | --- |
+| Favorites and History, 10 each | A lower limit can discard existing entries. Copy both lists. Keep your current profile if you need the larger limits. |
+| Auto-indexed states, 10 | Older slots can rotate out. Closing a game can also replace its automatic state. Copy the entire states folder. |
+| Cloud sync off | Keep an independent local copy. Check any existing sync plan before changing profiles or restoring files. |
 
-For the supplied configuration, use the [WebDAV transfer block](#transfer) or the browser procedure below. For a personal backup, follow the [rollback steps](#rollback). Compare a download of `/config/retroarch.cfg` with the file you intended to install. If they differ, keep the app open and resolve the discrepancy.
+### Copy your data to a computer
 
-### 4. Relaunch before saving
+If playing, download any `.state.auto` you need before closing the game. Save in the game, choose **Quick Menu → Close Content** and wait for writes to finish. Leave the app visible. Replace `192.168.1.50` with the Apple TV’s IPv4 address in these examples.
 
-After the comparison succeeds, leave the configuration menu untouched. Quit RetroArch and open it again. If Quit RetroArch is hidden, with content already closed, press the remote’s TV button twice, select RetroArch, swipe up, then reopen it. Returning to the Home Screen alone can leave the old session suspended.
+| Service | Address on the computer |
+| --- | --- |
+| Browser, port 80 | `http://192.168.1.50/` for individual files |
+| WebDAV, port 8080 | Finder → Go → Connect to Server → `http://192.168.1.50:8080/` |
+| Linux file managers | Dolphin uses `webdav://192.168.1.50:8080/` and GNOME Files uses `dav://192.168.1.50:8080/` with DAV support. |
 
-### Browser upload alternative
+Use WebDAV to copy the contents of the shared root, including hidden items, into a new dated folder. Include any custom locations. Record the app and core versions, exact game names and paths. [Check the backup](#recovery) before you replace anything.
 
-A duplicate upload can become `retroarch (1).cfg`. Download the existing file to the computer, rename the device copy to a unique spare name in the browser, then upload. Verify the exact filename and compare its downloaded bytes. If the browser offers no rename action, use WebDAV.
+> **Use a trusted LAN**  
+> These HTTP services have no login or transport encryption. Avoid public networks and port forwarding. **Don’t Show Again** hides the prompt. The servers still start, even with network commands disabled. Quit the app when finished.
 
-**Confirm the supplied profile is active.** XMB opens with the Gray Dark theme. Confirm Save Configuration on Quit is off and the menu combo is L3 + R3. Set the [game and firmware directories](#paths) and check the [controller shortcut](#input), then save the active configuration with content closed.
+**Sources** · [05 Libretro on tvOS](#source-05) · [15 WebServer.m](#source-15) · [16 cocoa_common.m](#source-16) · [17 configuration.c](#source-17) · [19 msg_hash_us.h](#source-19) · [27 command.c](#source-27) · [50 GNOME GVfs](#source-50) · [51 KDE KIO](#source-51)
+
+[Contents](#contents) · [Subject index](#subject-index)
 
 <a id="rollback"></a>
 
-### Restore your previous configuration
+<a id="install"></a>
 
-1. Close content and confirm **Save Configuration on Quit** is off in the running session.
-2. In a WebDAV client, upload your off-device backup to the exact remote path `/config/retroarch.cfg`. The fish installer saves the previous file as `original.cfg` in the local folder it creates.
-3. Download the remote file to a new local filename and compare it with your personal backup. After they match, fully quit and reopen RetroArch. Check a setting specific to that backup, such as a custom directory or menu shortcut.
-4. With content closed, choose **Main Menu → Configuration File → Save Current Configuration** once. This updates the tvOS settings mirror with the restored profile so those settings can return after cache loss.
+## Replace or restore a profile
 
-Sources · [04 Saving the running configuration](#source-04) · [05 Browser upload name collisions](#source-05) · [06 WebDAV file replacement](#source-06) · [10 Quit an Apple TV app](#source-10) · [14 Configuration defaults](#source-14)
+Keep game content closed. Use the exact remote path `/config/retroarch.cfg`. Here and throughout the guide, `/` means the root of RetroArch’s file service.
+
+### 1. Prepare the running app
+
+Finish the [backup](#backup). On a fresh installation with no configuration file, choose **Main Menu → Configuration File → Save Current Configuration** once. Confirm that the file appears.
+
+In **Settings → Configuration**, turn **Save Configuration on Quit** off now. The running session can otherwise write its old settings over your upload. For a manual v5.8 installation, [verify the file first](#appendix-a).
+
+### 2. Transfer one file
+
+| Goal | Method |
+| --- | --- |
+| Install the supplied profile | Run the [fish installer](#transfer) or copy the supplied `retroarch.cfg` to `/config/` using WebDAV. Allow replacement only after backup. |
+| Restore your own profile | With WebDAV, put your saved file back as `/config/retroarch.cfg`. The installer’s first `original.cfg` is one possible backup. |
+| Use the browser | A name collision can create `retroarch (1).cfg`. After backing up, rename the remote original to a unique spare name if possible. Then upload the intended file as `retroarch.cfg`. If you cannot rename, use WebDAV. |
+
+For a manual transfer, download the exact remote file under a new local name. Compare it byte for byte with the intended upload. The fish installer compares both files automatically. On a mismatch, keep the app open and follow [transfer recovery](#transfer).
+
+### 3. Relaunch before saving anything
+
+Use **Quit RetroArch** if available. Otherwise, after all transfers finish, press the remote’s TV button twice, highlight RetroArch and swipe up on the clickpad or touch surface. Reopen the app. Going Home alone can leave the old session suspended.
+
+> **Confirm the right file loaded**  
+> For v5.8, check XMB, the Gray Dark theme, **L3 + R3** and save on quit off. For a restored file, check your own distinctive path or binding. Only then set [directories](#paths) and use **Save Current Configuration** with content closed. This also refreshes the tvOS settings copy.
+
+**Sources** · [06 Force quit an app](#source-06) · [17 configuration.c](#source-17) · [18 config.def.h](#source-18) · [19 msg_hash_us.h](#source-19) · [20 retroarch.c](#source-20) · [21 GCDWebUploader.m](#source-21) · [22 GCDWebDAVServer.m](#source-22) · [24 cocoa_common.m](#source-24) · [29 input_defines.h](#source-29) · [31 menu_defines.h](#source-31)
+
+[Contents](#contents) · [Subject index](#subject-index)
 
 <a id="file-transfers"></a>
+
 <a id="transfer"></a>
 
-## Verify a file transfer
+## Verify a WebDAV transfer
 
-Run the block in **fish on the Linux computer**, from the extracted folder that contains `retroarch.cfg`. First complete the [backup and save-on-quit steps](#install).
+Run in fish on Linux from the extracted folder with the original v5.8 file. You need curl, GNU coreutils, grep and cmp. To back up without uploading, use the [copy procedure](#backup).
 
-| Service | Connect from the computer |
-| --- | --- |
-| Browser uploader · 80 | Open the `http://` address displayed by RetroArch. Use the IP address if the device name does not resolve. |
-| WebDAV · 8080 | Use RetroArch 1.20.0 or newer. Finder → Go → Connect to Server (Command-K) uses `http://IP:8080`. GNOME Files accepts `dav://IP:8080`. In Dolphin, use `webdav://IP:8080`. |
+### Install the supplied profile
 
-Replace `192.168.1.50` with the Apple TV’s IPv4 address. The download of the current file is a read-only backup. The marked command replaces the remote file. To keep the current configuration, stop after the backup. Paste the full block for an installation.
-
-**Linux · fish**
+Back up your files and [turn off save on quit](#install). Replace `192.168.1.50` with the verified Apple TV address. Copy the entire block from `README.md`. It stages a private copy, checks its digest and backs up the remote file before attempting a replacement.
 
 ```fish
-set url http://192.168.1.50:8080/config/retroarch.cfg
-set opts --fail --silent --show-error
-echo '650dc805bdb75b8ce57cd0b81a544f17839e28228577ec3cec0ba0f2cbf28b0a  retroarch.cfg' | sha256sum --check
-and set keep (mktemp -d ./retroarch-before.XXXXXXXX)
-and curl $opts --output "$keep/original.cfg" "$url"
-and grep -Eq '^[[:space:]]*[[:alnum:]_]+[[:space:]]*=' "$keep/original.cfg"
-and echo "Backup: $keep/original.cfg"
-# DANGER: replaces the device's global configuration.
-and curl $opts --upload-file retroarch.cfg "$url"
-and curl $opts --output "$keep/readback.cfg" "$url"
-and cmp retroarch.cfg "$keep/readback.cfg"
-and echo 'Upload verified.'
+begin
+    set -l url http://192.168.1.50:8080/config/retroarch.cfg
+    set -l sha 650dc805bdb75b8ce57cd0b81a544f17839e28228577ec3cec0ba0f2cbf28b0a
+    set -l opts --disable --noproxy '*' --fail --silent --show-error
+    set -a opts --max-time 30 --write-out '%{http_code}'
+    set -l dir (mktemp --directory ./retroarch-before.XXXXXXXX)
+    and cp -- retroarch.cfg "$dir/profile.cfg"
+    and printf '%s *%s\n' $sha "$dir/profile.cfg" | sha256sum --check
+    and set -l old "$dir/original.cfg"
+    and set -l code (curl $opts --output "$old" "$url")
+    and test "$code" = 200
+    and grep -Eq '^[[:space:]]*[[:alnum:]_]+[[:space:]]*=' "$old"
+    and echo "Backup saved in $old"
+    # DANGER Replaces the active file on the Apple TV.
+    and set code (curl $opts --output /dev/null --upload-file "$dir/profile.cfg" "$url")
+    and test "$code" = 204
+    and set code (curl $opts --output "$dir/readback.cfg" "$url")
+    and test "$code" = 200
+    and cmp "$dir/profile.cfg" "$dir/readback.cfg"
+    and echo 'Upload verified.'
+    or begin
+        echo 'STOP. Keep RetroArch open and check the backup and remote file.' >&2
+        false
+    end
+end
 ```
 
-**Expected result.** The first line reads `retroarch.cfg: OK`. The block prints the path to `original.cfg` before it uploads anything. A successful upload and byte comparison ends with `Upload verified.`
+**Success.** Look for the backup path and `Upload verified.` The expected HTTP sequence is 200 for the original, 204 for replacement and 200 for the new download. [Relaunch before saving](#install).
 
-**If the block stops**, keep RetroArch open. An initial 404 means the backup was never made. Check the address and path, then follow the [fresh-install instructions](#install) if needed. If you saw the backup path and the upload or read-back failed, keep that first backup. Download the remote file to a separate local name and compare it with the file you intended to install. If the remote copy is missing or differs, [restore the first backup](#rollback) before relaunching. Starting the installer again can back up the replacement instead of your original profile.
+> **If any check fails**  
+> Keep the app open. An initial 404 means the current file was not backed up. Check the address, path and fresh-install step. After any attempted upload, preserve the first backup and download the remote file again. A failed replacement can leave it missing. If missing or different, [restore the original](#install) and compare it again before relaunching. Running the installer again could back up the wrong file.
 
-### Network access
+**Sources** · [05 Libretro on tvOS](#source-05) · [15 WebServer.m](#source-15) · [20 retroarch.c](#source-20) · [22 GCDWebDAVServer.m](#source-22) · [48 curl manual](#source-48) · [49 fish command reference](#source-49)
 
-Use a trusted local network. The v1.22.2 file services use HTTP and allow uploads without a login. Keep the app visible while copying. Leave router port forwarding disabled. The profile’s network-command and netplay settings control other features.
-
-Sources · [03 RetroArch on iOS and tvOS](#source-03) · [05 Browser upload name collisions](#source-05) · [06 WebDAV file replacement](#source-06)
+[Contents](#contents) · [Subject index](#subject-index)
 
 <a id="file-directories"></a>
+
 <a id="paths"></a>
 
 ## Set the data directories
 
-A leading `/` below means the root shown in RetroArch’s file service. Open `config/` directly from that root.
+The browser and WebDAV share one root. Open `config/` directly. Keep any custom directories that already contain your games or saves.
 
-| Path in web root | Who creates it | Purpose |
-| --- | --- | --- |
-| `/config/retroarch.cfg` | App or installer | Active global configuration. The distributed profile contains 74 assignments. |
-| `/config/ROMs/<system>/` | You | Create one folder per system. Put the authorized game files here. |
-| `/config/BIOS/` | You | Firmware location used by this guide. The default Apple frontend location is /system/. |
-| `/saves/` and `/states/` | RetroArch or core | In-game save data and snapshots. The profile requests per-core sorting for both. |
-| `/playlists/` | RetroArch | Playlist files (.lpl). Re-scan when old entries point to missing content. |
-| `/config/<core name>/` | You or RetroArch | Core overrides (.cfg) and core options (.opt). Input remaps can live under /config/remaps/. |
-| `/shaders/` and `/screenshots/` | RetroArch | Shader assets and captured images. Also back up personalized presets, wherever they were saved. |
+| Web path | Use |
+| --- | --- |
+| `/config/retroarch.cfg` | Global settings. Upload the file here without adding another RetroArch folder. |
+| `/config/ROMs/snes/` | Example game folder. Create one subfolder per system under `/config/ROMs/`. |
+| `/system/` | Default firmware location on this frontend. |
+| `/config/BIOS/` | Optional firmware folder used in the examples. Create it only if you choose this layout. |
+| `/saves/` and `/states/` | Default in-game saves and emulator snapshots. Look inside per-core subfolders with this profile. |
+| `/playlists/` | Playlist files with the `.lpl` extension. Check for custom locations of Favorites and History. |
+| `/config/Mesen/` | Example core overrides and options. Input remaps normally live under `/config/remaps/`. |
+| `/shaders/` and `/screenshots/` | Shader resources and captured images. Back up personal presets separately if stored elsewhere. |
 
-### 1. Point RetroArch at the folders
+### Point the app at the right folders
 
-In Settings → Directory, set Start Directory to the ROMs folder and System/BIOS to the BIOS folder. Browse into each actual folder and select Use This Directory. Keep existing custom locations if they already hold your files.
+Open **Settings → Directory**. Set **Start Directory** to your ROMs folder. Set **System/BIOS** to your chosen firmware folder. Browse into each folder and select `<Use This Directory>`. Check **Save Files** and **Save States** against your backup.
 
-### 2. Save and verify
+With content closed, choose **Main Menu → Configuration File → Save Current Configuration**. Reopen RetroArch and check the paths. The saved file can include many additional entries. Compare it with a new personal backup.
 
-With content closed, choose Main Menu → Configuration File → Save Current Configuration. Reopen the app and recheck both paths. An in-app save expands the configuration with additional settings. Verify that personalized file against its own backup.
+> **Missing icons or databases**  
+> In **Main Menu → Online Updater**, run only the relevant available action. Look for **Update Assets**, **Update Core Info Files**, **Update Databases** or **Update Slang Shaders**. Check **Load Core** for actual emulators. Updating metadata does not install cores.
 
-### If assets are missing
+**Sources** · [05 Libretro on tvOS](#source-05) · [17 configuration.c](#source-17) · [19 msg_hash_us.h](#source-19) · [23 platform_darwin.m](#source-23) · [24 cocoa_common.m](#source-24)
 
-In Main Menu → Online Updater, use Update Assets, Update Core Info Files, Update Databases or Update Slang Shaders as needed and available. For a core, check Load Core in the installed App Store build.
-
-Sources · [03 RetroArch on iOS and tvOS](#source-03) · [07 Files and user defaults](#source-07) · [09 Apple frontend directories](#source-09) · [13 RetroArch menu labels](#source-13)
-
-<a id="storage-persistence"></a>
-<a id="recovery"></a>
-
-## Back up and restore progress
-
-tvOS can reclaim the files in RetroArch’s cache, including saves. Keep an independent copy on a computer and keep earlier dated backups.
-
-| Type | How to save it | How to verify it |
-| --- | --- | --- |
-| In-game save | Save through the game’s own menu. Close Content to finish the session. | Reopen the same ROM and core. Load the save from the game’s menu before loading any state. |
-| Save state | Use Quick Menu → Save State. Record the numbered slot. Compatible cores can also create .state.auto when content closes. | Change scene, select the recorded slot, then Load State. For the automatic snapshot select the Auto slot. Core changes can affect compatibility. |
-| Main config | Use Save Current Configuration after loading the intended profile. v1.22.2 mirrors a successful main-config write to tvOS user defaults. | Reopen and check a path or hotkey. User defaults can restore the main settings after a cache loss. Saves, states and ROMs need their own backup. |
-
-### 1. Capture a dated snapshot
-
-After Close Content, leave the app open. Use a WebDAV file manager to copy the entire web root into a new, dated computer folder. Check any custom save paths. Record app/core versions, ROM filename, core name and the date. Keep the ROM and firmware originals separately.
-
-### 2. Check the copy
-
-Open the downloaded configuration, compare folder/file counts and inspect a known save and state. Download one of those files again into a separate directory and compare its bytes with the snapshot. On Linux, `cmp` reports a mismatch and stays silent for identical files.
+[Contents](#contents) · [Subject index](#subject-index)
 
 <a id="restore-one-game"></a>
 
-### 3. Restore a single game first
+<a id="recovery"></a>
 
-Preserve any surviving files in a new snapshot. With content closed, copy the game, required firmware and its in-game save back to their original paths. Keep the filenames and subfolders. If **Settings → Saving → Auto Load State** is on, switch it off for this test. Launch the game and load the restored progress from the game’s own menu. If you also backed up a save state, close content before copying it back. Reopen the game with the same core, select the recorded slot and load the state. Restore your Auto Load State preference and the remaining files after these checks.
+## Restore one game safely
 
-For a lost global profile, [restore its saved copy](#rollback). If assets are incomplete after the app rebuilds them, [refresh the missing assets](#paths). Compare directory settings after reinstalling or moving any files.
+Games often store progress in SaveRAM or on a virtual memory card. A save state captures the running emulator. Check them separately so an automatic resume cannot hide a missing save.
 
-Sources · [03 RetroArch on iOS and tvOS](#source-03) · [07 Files and user defaults](#source-07) · [08 tvOS configuration mirror](#source-08) · [09 Apple frontend directories](#source-09) · [13 RetroArch menu labels](#source-13)
+### Check the backup first
+
+Compare file counts, open the copied configuration and locate a known save and state. Download one file again to a separate folder. In fish, replace the sample paths and compare both copies.
+
+```fish
+cmp -- snapshot/config/retroarch.cfg check/retroarch.cfg
+and echo 'Copies match.'
+```
+
+Identical files produce no output from `cmp` and the confirmation prints. Investigate any difference or read error. Repeat for an important save. A byte match confirms the copy. Loading the game checks whether the save works.
+
+### Restore in this order
+
+1. **Protect surviving files.** Make a fresh [snapshot](#backup) before overwriting anything. Check the [active directories](#paths). Keep any existing `.state.auto` safe. A normal close can replace it.
+2. **Test the in-game save.** With content closed, restore the game, firmware and save to their original paths. Preserve exact names and core subfolders. Switch **Settings → Saving → Auto Load State** off for this test. Open the same game and core, then load progress from the game’s own menu.
+3. **Test a state.** Close content before copying the saved state back. Use the same core version if possible. Reopen the game. In **Quick Menu → Save States**, set **State Slot** to the recorded number or **Auto** for the automatic snapshot. Then choose **Load State**. The actions may appear directly in Quick Menu if the submenu is disabled.
+4. **Finish the restore.** Restore the remaining files with content closed. Restore your preferred Auto Load State setting. Save intentional global changes manually and check one more game.
+
+> **When making a new state**  
+> Choose **Save State** and record the slot *after* the write. Automatic indexing advances it first. Move to a different scene and reload that slot. Confirm that the original scene returns.
+
+### If the menu returns but the game does not
+
+After cache loss, RetroArch can recover its main configuration from tvOS user defaults. That copy does not include game progress. Check the saved paths and restore the missing files from your computer.
+
+**Sources** · [05 Libretro on tvOS](#source-05) · [17 configuration.c](#source-17) · [18 config.def.h](#source-18) · [19 msg_hash_us.h](#source-19) · [24 cocoa_common.m](#source-24) · [27 command.c](#source-27) · [28 menu_displaylist.c](#source-28)
+
+[Contents](#contents) · [Subject index](#subject-index)
 
 <a id="systems"></a>
+
 <a id="cartridges"></a>
 
-## Cartridge and handheld cores
+## Cartridge and handheld games
 
-Create these game folders beneath /config/ROMs/. Enter the listed extensions without dots when narrowing a Manual Scan.
+Create these folders under `/config/ROMs/`. Check **Main Menu → Load Core** on the device first. The extension filters below are useful subsets for uncompressed files.
 
-| System and folder | Default Core | Extensions | System Name in Manual Scan |
+| Folder | Default Core | Extensions | System Name in Manual Scan |
 | --- | --- | --- | --- |
-| NES · nes/ | Mesen | nes unf unif | Nintendo - Nintendo Entertainment System |
-| SNES · snes/ | Snes9x | sfc smc | Nintendo - Super Nintendo Entertainment System |
-| GB · gb/ | mGBA | gb | Nintendo - Game Boy |
-| GBC · gbc/ | mGBA | gbc | Nintendo - Game Boy Color |
-| GBA · gba/ | mGBA | gba | Nintendo - Game Boy Advance |
-| Genesis / MD · megadrive/ | Genesis Plus GX | md gen bin | Sega - Mega Drive - Genesis |
-| Master System · mastersystem/ | Genesis Plus GX | sms | Sega - Master System - Mark III |
-| PC Engine · pce/ | Beetle PCE Fast | pce | NEC - PC Engine - TurboGrafx 16 |
-| Nintendo 64 · n64/ | Mupen64Plus-Next | n64 z64 v64 | Nintendo - Nintendo 64 |
+| `nes/` | Mesen | `nes unf unif` | Nintendo - Nintendo Entertainment System |
+| `snes/` | Snes9x | `sfc smc` | Nintendo - Super Nintendo Entertainment System |
+| `gb/` | mGBA | `gb` | Nintendo - Game Boy |
+| `gbc/` | mGBA | `gbc` | Nintendo - Game Boy Color |
+| `gba/` | mGBA | `gba` | Nintendo - Game Boy Advance |
+| `megadrive/` | Genesis Plus GX | `md gen bin` | Sega - Mega Drive - Genesis |
+| `mastersystem/` | Genesis Plus GX | `sms` | Sega - Master System - Mark III |
+| `pce/` | Beetle PCE Fast | `pce` | NEC - PC Engine - TurboGrafx 16 |
+| `n64/` | Mupen64Plus-Next | `n64 z64 v64` | Nintendo - Nintendo 64 |
 
-### Optional firmware
+### When to add firmware
 
-Ordinary cartridge games in these profiles can be tried first without a BIOS. mGBA can use `gb_bios.bin`, `gbc_bios.bin` or `gba_bios.bin` for the corresponding system. Put any of your optional firmware in the configured System/BIOS folder and inspect the loaded core’s Core Information. Special media and add-ons can have separate requirements.
+Try ordinary cartridge games first without a BIOS. For mGBA, optional boot files are `gb_bios.bin`, `gbc_bios.bin` and `gba_bios.bin` for GB, GBC and GBA respectively. Put them in **System/BIOS** and enable **Use BIOS file if found** under Core Options if you want to use them.
 
-### Nintendo 64 on the App Store build
+Load the core, then check **Main Menu → Information → Core Information** for supported files and firmware status. Special media and add-ons can have extra requirements. Keep Sega CD tracks out of the Mega Drive folder because its filter accepts `bin`.
 
-Check Main Menu → Load Core for Mupen64Plus-Next. App Store builds run without JIT. Start with one game and no shader or run-ahead, then judge sound, input and speed in a demanding scene. Results vary by title, renderer and build.
+> **Nintendo 64 on the App Store build**  
+> App Store builds run without just-in-time compilation. Start with one title, no shader and run-ahead off. If the renderer fails, check **Settings → Core → Allow Cores to Switch the Video Driver** where available. Test sound, input and speed in a busy scene before changing other settings.
 
-Sources · [03 RetroArch on iOS and tvOS](#source-03) · [15 Cartridge and disc core metadata](#source-15) · [16 Playlist database names](#source-16) · [17 mGBA](#source-17) · [18 Genesis Plus GX](#source-18)
+**Sources** · [04 US App Store for Apple TV](#source-04) · [05 Libretro on tvOS](#source-05) · [19 msg_hash_us.h](#source-19) · [33 Libretro core metadata](#source-33) · [34 Libretro database](#source-34) · [35 Apple core selection](#source-35) · [36 mGBA](#source-36) · [37 Genesis Plus GX](#source-37) · [38 Beetle PCE Fast](#source-38)
+
+[Contents](#contents) · [Subject index](#subject-index)
 
 <a id="discs"></a>
 
-## Disc and arcade cores
+## Disc and arcade games
 
-Check the loaded core in Main Menu → Information → Core Information. Compare its firmware status and the reported system directory with your own files.
+Choose firmware by system and region. A core that also runs cartridges can describe a disc BIOS as optional even when a particular game requires it.
 
-| System and folder | Default Core | Extensions | System Name in Manual Scan |
+| Folder | Default Core | Extensions | System Name in Manual Scan |
 | --- | --- | --- | --- |
-| Sega CD · segacd/ | Genesis Plus GX | cue chd | Sega - Mega-CD - Sega CD |
-| TurboGrafx-CD · pce/ | Beetle PCE Fast | cue chd | NEC - PC Engine CD - TurboGrafx-CD |
-| Neo Geo · neogeo/ | FinalBurn Neo | zip | SNK - Neo Geo |
-| CPS arcade · fbneo/ | FinalBurn Neo | zip | FBNeo - Arcade Games |
+| `segacd/` | Genesis Plus GX | `cue chd` | Sega - Mega-CD - Sega CD |
+| `pce/` | Beetle PCE Fast | `cue chd` | NEC - PC Engine CD - TurboGrafx-CD |
+| `neogeo/` | FinalBurn Neo | `zip` | SNK - Neo Geo |
+| `fbneo/` | FinalBurn Neo | `zip` | FBNeo - Arcade Games |
 
-### Firmware and dependencies
+### Disc firmware and track files
 
-| System | What a working set needs |
+| System | Files in the active System/BIOS folder |
 | --- | --- |
-| Sega CD | Use the BIOS matching the disc’s region. USA → `bios_CD_U.bin`, Europe → `bios_CD_E.bin`, Japan → `bios_CD_J.bin`. Use the exact spelling in System/BIOS. |
-| TurboGrafx-CD | For the standard Super CD-ROM² setup, place `syscard3.pce` in System/BIOS. The cartridge scan of the same folder uses pce only. |
-| Neo Geo | Place the matching `neogeo.zip` under System/BIOS/fbneo/ or alongside the ROM set. Keep the archive intact. If using the guide’s BIOS path, this is /config/BIOS/fbneo/neogeo.zip. |
-| CPS1 / CPS2 / CPS3 | Use FBNeo-compatible game ZIPs and required parents or other dependencies for the chosen set. A Neo Geo BIOS applies to Neo Geo titles. |
+| Sega CD | USA uses `bios_CD_U.bin`, Europe uses `bios_CD_E.bin` and Japan uses `bios_CD_J.bin`. Match the disc region and case. |
+| PC Engine CD | For Super CD-ROM², use `syscard3.pce`. Set **CD Bios (Restart)** to **System Card 3** and restart the content. |
 
-### When disc audio or boot fails
+For CUE/BIN, open the `.cue` file. Keep every track at the exact relative path and case the descriptor specifies. A supported `.chd` also works. For a supported multidisc set, list one relative disc path per line in an `.m3u` and launch that file. Back up the full saves directory. Sega CD can share `.brm` files between games.
 
-Load the .cue descriptor or a supported .chd. With CUE/BIN, keep every referenced track beside its descriptor with the same filename and case. For a multidisc set, use an .m3u only when the chosen core supports it. Add m3u to the scan filter for that collection.
+**Check a dump in fish.** From the BIOS folder, compare the result to the documented revision. For example, one US Sega CD BIOS has MD5 `854b9150240a198070150e4566ae1290`. Other revisions can differ. Use this to identify a dump, never to establish its origin.
 
-A firmware file can have the right name and still be the wrong dump. For example, run `md5sum bios_CD_U.bin` on the computer and compare its result with the USA BIOS entry in the Genesis Plus GX reference below.
+```fish
+md5sum bios_CD_U.bin
+```
 
-Sources · [18 Genesis Plus GX](#source-18) · [19 Beetle PCE Fast](#source-19) · [20 FinalBurn Neo](#source-20) · [24 Disc images](#source-24)
+### Arcade dependencies
+
+Keep ZIPs intact and select FinalBurn Neo explicitly for both playlists. For Neo Geo, prefer `fbneo/neogeo.zip` inside **System/BIOS**. A copy beside the game can also work but may escape the firmware check. Avoid conflicting copies.
+
+For CPS1, CPS2 and CPS3, use matching FBNeo sets with any required parent archives. Only Neo Geo titles need the Neo Geo BIOS. Check the [arcade DAT](#scan) before importing.
+
+**Sources** · [19 msg_hash_us.h](#source-19) · [33 Libretro core metadata](#source-33) · [34 Libretro database](#source-34) · [37 Genesis Plus GX](#source-37) · [38 Beetle PCE Fast](#source-38) · [39 FinalBurn Neo](#source-39) · [40 FBNeo DAT files](#source-40) · [42 Disc images](#source-42)
+
+[Contents](#contents) · [Subject index](#subject-index)
 
 <a id="scan"></a>
 
 ## Build a playlist
 
-A direct launch tests a game and core. A manual scan adds named entries to a playlist. Test both with one title before scanning the rest.
+A direct launch tests the game and core. A scan creates a list of entries. Test one known title each way before importing the rest.
 
-### 1. Choose the folder and the playlist
+### 1. Select the source and destination
 
-Open Import Content → Manual Scan. Depending on the menu layout, Import Content appears under Playlists, on the Main Menu or as an XMB tab. Choose Content Directory, the System Name from the [cartridge](#cartridges) or [disc and arcade](#discs) table, and the installed Default Core.
+Open **Import Content → Manual Scan**. Look under Playlists, the Main Menu or the XMB import tab. Newer documentation may call this **Content Scan**. Choose **Content Directory**, the exact **System Name** from the [cartridge](#cartridges) or [disc and arcade](#discs) table and an installed **Default Core**. This core can affect the entire playlist.
 
-### 2. Limit the extensions
+### 2. Narrow the scan
 
-File Extensions takes space-separated entries without leading dots. A selected core may support several systems. Enter a filter for the intended playlist and keep its folder name independent of the database name.
+Use space-separated **File Extensions** without leading dots. Restrict the filter even when a core is selected. Use **Scan Recursively** only to include subfolders.
 
-| Folder or content | File Extensions | Result |
+| Content | Filter | Why it matters |
 | --- | --- | --- |
-| pce/ · HuCard | pce | Only cartridge files appear. |
-| pce/ · CD or segacd/ | cue chd | Includes disc descriptors and CHD files. Raw .bin tracks stay out. |
-| neogeo/ or fbneo/ | zip | One entry per game archive. Set Scan Inside Archives to Off. |
+| PC Engine HuCard | `pce` | Separates cartridges from discs in `pce/`. |
+| PC Engine CD or Sega CD | `cue chd` | Keeps raw BIN tracks out of disc playlists. |
+| Mixed single and multidisc | `cue chd m3u` | Includes playlists for cores that support them. |
+| Neo Geo or CPS | `zip` | Set **Scan Inside Archives** off to scan ZIPs as sets. |
 
-### 3. Apply a DAT for FBNeo
+### 3. Apply an arcade DAT when needed
 
-Choose an arcade-only DAT matching the installed core revision, such as FinalBurn Neo (ClrMame Pro XML, Arcade only).dat. Copy it to the device, select Arcade DAT File and enable Arcade DAT Filter. The filter matches set names. Launch the set to check ROM contents, parents and firmware.
+For FBNeo, copy a matching `FinalBurn Neo (ClrMame Pro XML, Arcade only).dat` to the device. Select **Arcade DAT File** and enable **Arcade DAT Filter**. The DAT matches short set names and can supply readable titles. It cannot verify the ROMs inside an archive. Match the installed core revision and test any dependencies by launching a game.
 
-### 4. Start the scan and inspect one entry
+> **Before repeating a scan**  
+> Back up the `.lpl` first. For additions, switch **Overwrite Existing Playlist** and **Validate Existing Entries** off. Validation can remove playlist entries for missing files or excluded extensions. The game files stay on disk. Scanning an M3U can still remove individual disc entries that it references.
 
-Leave Overwrite Existing Playlist off to retain existing entries. Start Scan, open the resulting playlist and launch a known title. A deliberate rebuild can remove existing entries. Download the .lpl before enabling overwrite. If the title fails, try Load Core → Load Content with the same file.
+### 4. Check the result
 
-Sources · [16 Playlist database names](#source-16) · [20 FinalBurn Neo](#source-20) · [21 FBNeo arcade DATs](#source-21) · [22 Manual scanner](#source-22) · [23 Importing content](#source-23)
+Choose **Start Scan**. Inspect the resulting name, core and path, then launch your test title. If direct loading works but the playlist fails, correct that entry or rebuild from the backup.
+
+**Sources** · [19 msg_hash_us.h](#source-19) · [33 Libretro core metadata](#source-33) · [34 Libretro database](#source-34) · [39 FinalBurn Neo](#source-39) · [40 FBNeo DAT files](#source-40) · [41 Manual scan implementation](#source-41) · [42 Disc images](#source-42)
+
+[Contents](#contents) · [Subject index](#subject-index)
 
 <a id="controllers"></a>
+
 <a id="input"></a>
 
 ## Controllers and hotkeys
 
-Test one pad in a running game. Press both stick buttons together to open the Quick Menu, then confirm you can return to play.
+In v5.8, press both sticks together to open the Quick Menu. After a reset, use the [default combo](#troubleshoot). If the pad lacks stick clicks, first change **Settings → Input → Hotkeys → Menu Toggle (Controller Combo)** to a combination the pad reports.
 
-**Pairing.** In tvOS Settings → Remotes and Devices → Bluetooth, select the controller while it is in pairing mode. DualSense and Xbox Series controllers are practical starting points. Apple documents up to four Bluetooth gamepads, or one when Bluetooth audio is in use. RetroArch’s four-user setting is a separate software limit.
+### Put a controller in pairing mode
 
-| Action | Physical input | Where it comes from |
-| --- | --- | --- |
-| Open Quick Menu | L3 + R3 | Supplied profile · press both sticks. On a pad without stick clicks, select a supported Menu Toggle combo before launching. |
-| Hotkey Enable | Select / Back / View | Optional · choose a button the pad reports to RetroArch. |
-| Save / Load State | Select + R1 / L1 | Optional · bind Save State to R1 and Load State to L1 individually. |
-| Next / previous slot | Select + Right / Left | Optional · move the selected slot before loading. |
-| Fast-forward toggle / rewind | Select + R2 / L2 | Optional · rewind also requires Rewind Support, disabled in the supplied profile. |
-| Close Content | Select + Start | Optional · pick a different binding if the game uses this chord. |
+| Controller | Action before selecting it on Apple TV |
+| --- | --- |
+| DualSense or DualShock 4 | With the pad off, hold PS and Create on DualSense, or PS and Share on DualShock 4, until the light flashes. |
+| Xbox Wireless, Series X or S | Turn it on, then hold the Connect button until the Xbox button flashes. |
+| 8BitDo Pro 2 Bluetooth | On tvOS 16.3 or later, use D mode, press Start and hold Pair for three seconds for the first pairing. |
+| SteelSeries Nimbus+ | Use its Bluetooth pairing control, then test both stick clicks in RetroArch. |
 
-Under Settings → Input → Hotkeys, bind the modifier first, then each action button by itself. During play, hold the modifier with the action button. Home-button behavior varies by controller and tvOS. For a Switch-layout pad, use the physical action reported by the menu.
+### Assign optional shortcuts
 
-The original project also lists DualShock 4, Nimbus+ and 8BitDo Pro 2. For the Pro 2, check the pairing mode specified for Apple devices in the manual for your firmware. Test both stick clicks and the modifier before relying on the example bindings.
+Under **Settings → Input → Hotkeys**, assign **Hotkey Enable** to a reported button such as Select, Back or View. Bind each action to its own button. In play, hold the modifier with that button. Only the L3 + R3 menu combo is supplied here.
 
-### Before adding a second pad
+| With the modifier held | Suggested action |
+| --- | --- |
+| R1 or L1 | Save State or Load State, respectively. Test with disposable progress. |
+| Right or Left | Next Save State Slot or Previous Save State Slot. |
+| R2 or L2 | Fast-Forward (Toggle) or Rewind. Rewind Support starts off. |
+| Start | Close Content. Skip this binding if a game uses the same combination. |
 
-Verify the menu shortcut, save and load one expendable state, then close content and Save Current Configuration. For mixed or missing inputs, disconnect Bluetooth audio, add pads one at a time, and check each port’s Device Index in Settings → Input. Check for an intentional tvOS Buddy Controller pairing.
+Check whether the modifier interferes with gameplay. On Switch-layout pads, check which inputs the menu reports. Home can trigger a system action. After testing, close content and save the configuration manually.
 
-Sources · [12 Pair game controllers](#source-12) · [13 RetroArch menu labels](#source-13) · [30 Apple gamepad driver](#source-30)
+> **Two pads control one player**  
+> Check Buddy Controller in tvOS. Then inspect **Settings → Input → RetroPad Binds → Port 1 Controls → Device Index** and the other ports. Apple supports up to four Bluetooth gamepads, or one with Bluetooth audio in use. Try pairing one at a time.
+
+**Sources** · [07 Bluetooth on Apple TV](#source-07) · [08 Apple controller limits](#source-08) · [09 PlayStation controllers](#source-09) · [10 Xbox controllers](#source-10) · [11 8BitDo Pro 2 Bluetooth](#source-11) · [12 SteelSeries Nimbus+](#source-12) · [14 MFi controller mapping](#source-14) · [19 msg_hash_us.h](#source-19) · [29 input_defines.h](#source-29)
+
+[Contents](#contents) · [Subject index](#subject-index)
 
 <a id="configuration"></a>
+
 <a id="profile"></a>
 
-## What the profile sets
+## What the profile changes
 
-The editable file in the archive is the installation source. These are the global settings before personal paths, hotkeys or core-specific overrides.
+These are requests in the supplied file. A build can omit a feature, a core can require different settings, and an override can change the effective value.
 
-| Group | Keys | Behavior in the supplied file |
+| Group | Keys | Starting values and effects |
 | --- | --- | --- |
-| Menu / UI | 18 | XMB with Gray Dark, fewer animations, pause in menu and manual saving of the global configuration. Favorites and history limits are 10. |
-| Video | 14 | Metal, integer scale, core-provided aspect, nearest filtering, vsync, automatic frame delay and FPS display. HDR and threaded video are off. |
-| Audio | 5 | CoreAudio, 48 kHz output, audio sync, resampler quality 3 and a 64 ms latency request. |
-| Latency / Run Ahead | 7 | Run-ahead and preemptive frames are off. Enabling either mode uses the configured two-frame count. Fast-forward is capped at 4×. |
-| Input | 5 | MFi joypad driver, L3 + R3 for the menu, overlays off, automatic Game Focus off and four available user ports. |
-| Saves / Savestates | 11 | SaveRAM and state compression, per-core sorting, 300-second periodic SaveRAM writes where supported, auto states on close, numbered-state retention 10. |
-| Security | 4 | Network commands, network remote, automatic thumbnail downloads and cloud sync are off. |
-| Null drivers | 6 | RetroArch selects null Bluetooth, Wi-Fi, MIDI, recording, camera and location drivers. tvOS still manages the network and controller radios. |
-| Netplay | 3 | Public announcement, NAT traversal and the relay option are off. |
-| Logging | 1 | Verbose logging is off. |
+| Menu | 18 | XMB, Gray Dark, fewer animations and pause in menu. Manual configuration saves. Favorites and History each have a limit of 10. |
+| Video | 14 | Metal, integer scaling, core-provided aspect ratio, smoothing off, VSync and automatic frame delay on. FPS visible. Threaded video and HDR off. |
+| Audio | 5 | CoreAudio, sync on, 48 kHz, normal resampling quality and a requested 64 ms buffer. |
+| Latency | 7 | Run-ahead and preemptive frames off. Both use the same two-frame setting when selected. Fast-forward limit of 4×. |
+| Input | 5 | MFi, L3 + R3, overlays off and automatic Game Focus off. Four software ports are available. |
+| Saves | 11 | SaveRAM and state compression, per-core sorting, periodic SaveRAM writes every 300 seconds where supported, auto state on close, 10 auto-indexed states and rewind off. |
+| Network | 4 | Network commands, remote input, on-demand thumbnail downloads and cloud sync off. File services remain separate. |
+| Null drivers | 6 | Bluetooth, Wi-Fi, MIDI, recording, camera and location request null drivers. tvOS still controls network and controller radios. |
+| Netplay | 3 | Public announcement, NAT traversal and relay use off. |
+| Logging | 1 | Verbose logging off. |
 
-### Save behavior depends on the core
+### What loading a state can change
 
-The file sets `block_sram_overwrite` to protect standard SaveRAM when loading states. A core with its own storage can behave differently. Auto Load State is absent from the 74 keys and defaults to off in v1.22.2. Check Settings → Saving if a game resumes unexpectedly.
+`block_sram_overwrite` asks RetroArch to preserve standard SaveRAM when loading a state. Some games can behave unexpectedly, and cores with private storage can behave differently. Keep a separate in-game save. **Auto Load State** is absent from the file and defaults to off in 1.22.2.
 
-Sources · [07 Files and user defaults](#source-07) · [13 RetroArch menu labels](#source-13) · [14 Configuration defaults](#source-14) · [Shared frame-count setting in RetroArch 1.22.2](https://github.com/libretro/RetroArch/blob/v1.22.2/menu/menu_setting.c#L16533-L16570)
+The two appendices list all 74 assignments. See [part one](#appendix-a) for the interface, video and audio, and [part two](#appendix-b) for the remaining settings. Recheck values after loading a game.
+
+**Sources** · [14 MFi controller mapping](#source-14) · [17 configuration.c](#source-17) · [18 config.def.h](#source-18) · [19 msg_hash_us.h](#source-19) · [27 command.c](#source-27) · [29 input_defines.h](#source-29) · [30 video_defines.h](#source-30) · [31 menu_defines.h](#source-31) · [32 menu_setting.c](#source-32)
+
+[Contents](#contents) · [Subject index](#subject-index)
 
 <a id="tuning"></a>
 
 ## TV output and latency
 
-Use one familiar scene with scrolling, short sound effects and repeatable input. Record the original value, change one setting, then replay the same scene.
+Pick a familiar scene with moving edges, short sounds and repeatable input. Record the original settings and change one variable per test. Use the values below as starting points.
 
-| Control | Starting point | What to watch or change |
+### Start with the display
+
+Open **Settings → Video and Audio** on Apple TV. Record the mode reported by your television as well. A RetroArch refresh setting of `60.000000` cannot establish the HDMI signal rate.
+
+| Control | Test | What to watch |
 | --- | --- | --- |
-| tvOS Format | 4K SDR at 60 Hz when supported | A starting point for 60 Hz content. A 50 Hz title can judder at 60 Hz. Test a supported 50 Hz output and restore your usual format afterward. |
-| Match Content | Record current values | For a fixed-output test, temporarily turn Match Frame Rate and Match Dynamic Range off. Restore your normal movie and TV settings afterward. |
-| HDMI and TV | Game Mode on the TV input | Apple recommends YCbCr for most TVs. Chroma 4:4:4 controls color detail where offered. With RGB, match the TV’s black-level range. Check fine colored text and shadow detail. |
-| Audio | 64 ms in RetroArch | For crackle, bypass shaders and check full-speed playback. If sound still breaks up, try 96 ms. Try 48 ms only with stable audio. Return to 64 ms if worse. |
-| Scaling and timing | Integer scale, vsync on | Borders can be normal. The 60.000000 value is a RetroArch timing setting. Read the HDMI output mode on the TV separately. |
-| Latency features | Run-ahead and preemptive frames off | Try a single feature only on a core with working states. Start with a small change, check for repeated input or stutter, then undo it if play worsens. |
+| Format | Try 4K SDR at 60 Hz when supported. | If a 50 Hz game judders, test a supported 50 Hz output. Confirm the mode on the TV. |
+| Match Content | For a fixed-output test, temporarily disable Match Frame Rate and Match Dynamic Range. | Check the actual signal after launching a game. Restore your usual settings for movies afterward. |
+| TV and HDMI | Try Game Mode on the TV input. Apple prefers YCbCr for most TVs. | Compare small colored text at 4:4:4 if available. With RGB, match the TV’s black-level range. |
+| Scaling | Keep VSync and integer scaling on initially. | Borders can be normal. If edges disappear, check TV overscan and per-core scaling overrides. |
 
-The profile requests automatic frame delay. For an overloaded core, first try without a shader, then test with automatic frame delay off. Keep the VRR runloop off for this profile. To isolate an audio-format issue, try stereo with Reduce Loud Sounds off in tvOS. Restore the original audio settings after the test.
+### Diagnose crackle before lowering latency
 
-### Preserve a working setup
+Start without a shader or optional overrides. Confirm full-speed playback. If overloaded, try disabling automatic frame delay. Leave the VRR runloop off for this test. Start with the 64 ms audio request. Try 96 ms for persistent breakup or 48 ms for stable audio. Revert any regression.
 
-Take a config backup before tuning. Test without optional core overrides, then apply one change at a time. Save a per-game or per-core override only at the scope that needs the change. tvOS display and audio preferences also affect other apps.
+The core or audio device can impose its own minimum buffer. This setting does not measure the time from a button press to a visible or audible response.
 
-Sources · [07 Files and user defaults](#source-07) · [13 RetroArch menu labels](#source-13) · [25 Apple TV video settings](#source-25) · [28 Overrides and options](#source-28)
+> **Test run-ahead or preemptive frames**  
+> Check **Core Information** for deterministic save states. Enable **Show Advanced Settings** under **Settings → User Interface**. With content running, open **Settings → Latency → Run-Ahead** and choose **Single Instance Mode** or **Preemptive Frames Mode**. Turn **Hide Run-Ahead Warnings** off. Start with one frame only if the game has at least that much internal lag. Revert if input skips, sound breaks up or play slows down.
+
+**Sources** · [13 Apple TV video settings](#source-13) · [17 configuration.c](#source-17) · [19 msg_hash_us.h](#source-19) · [28 menu_displaylist.c](#source-28) · [30 video_defines.h](#source-30) · [32 menu_setting.c](#source-32) · [47 Run-ahead guide](#source-47)
+
+[Contents](#contents) · [Subject index](#subject-index)
 
 <a id="shaders"></a>
 
 ## Shaders and core overrides
 
-Begin with the [first-game check](#first-game-check). A shader changes the picture. A core option can change how the emulator runs the game.
+A shader changes the picture. A frontend override changes RetroArch settings. A core option changes the emulator itself. Test each separately with the same game.
 
-### 1. Compare one preset with the original picture
+### Compare a shader preset
 
-With a game running, open Quick Menu → Shaders → Load Preset. In shaders_slang choose an example below. Compare it with shaders disabled in the same moving scene, at the same output resolution. Listen for audio breakup and watch scrolling. Use Shader Parameters to adjust the effect.
+With a game running, open **Quick Menu → Shaders → Load Preset**. In `shaders_slang/`, choose one preset below. Keep the underlying shader files with it. The active video driver must support the shader format.
 
-| Preset relative to shaders_slang/ | What to inspect |
+| Relative path | Look for |
 | --- | --- |
-| `crt/zfast-crt.slangp` | A light CRT-style effect. Check scanline consistency on scrolling edges and text. |
-| `handheld/lcd-grid-v2.slangp` | An LCD grid for handheld games. Check small type, grid spacing and brightness. |
+| `crt/zfast-crt.slangp` | Scanline consistency on scrolling edges and text. |
+| `handheld/lcd-grid-v2.slangp` | Grid spacing, brightness and legibility of small text. |
 
-### 2. Keep or remove the effect
+Compare the same scene with the effect disabled. Adjust **Shader Parameters** if needed. Under **Shaders → Manage Presets**, save a game preset for one title or **Save Core Preset** for the core. Check **Load Shader Presets Automatically** under Settings → Configuration. A game or directory preset can take priority.
 
-Quick Menu → Shaders → Manage Presets → Save Core Preset applies the result to the core. Choose a game preset for one title. If the picture is wrong, remove the preset at the same scope, then reload the content. An existing game or directory preset can mask a core preset.
+### Add a companion profile only if needed
 
-### 3. Install an optional companion pair
+The separate v5.8 companion project includes per-core pairs. Close content and back up existing files. For Mesen, copy `Mesen.cfg` and `Mesen.opt` from the companion’s `config/` into `/config/Mesen/` if using the default directory.
 
-Back up existing overrides and close content. The separate v5.8 companion supplies per-core files. For Mesen, place `Mesen.cfg` and `Mesen.opt` in `/config/Mesen/` when using the default config directory. Match the exact core directory and filenames. A fresh baseline needs neither file.
+| File | Settings → Configuration | Check in the game |
+| --- | --- | --- |
+| `.cfg` | Enable **Load Override Files Automatically**. | **Quick Menu → Overrides → Active Override File**. Mesen requests overscaling and run-ahead. |
+| `.opt` | Disable **Use Global Core Options File** for per-core options. | **Quick Menu → Core Options**. The Mesen example removes the sprite limit. |
 
-In **Settings → Configuration**, turn **Load Override Files Automatically** on for the `.cfg` and **Use Global Core Options File** off for the per-core `.opt`. If you prefer your existing global core options, keep that preference and skip the companion `.opt`.
+Keep your global options if you prefer and omit the `.opt`. More specific options can take precedence. Save changed global preferences with content closed. The Nintendo 64 Mupen64Plus-Next companion disables periodic SaveRAM writes, so close content normally.
 
-### 4. Check which settings are active
+> **Undo one change**  
+> Remove a preset at the scope where you saved it. For an added pair, close content, move the pair aside, restore any prior files and preferences, then reopen the game.
 
-Launch the game. Under Quick Menu → Overrides inspect Active Override File where available. Open Core Options and check one expected value. A game setting can override directory and core settings. For example, the companion Mupen64Plus-Next profile sets `autosave_interval` to 0, disabling periodic SaveRAM writes. Close content normally before copying saves.
+**Sources** · [19 msg_hash_us.h](#source-19) · [30 video_defines.h](#source-30) · [32 menu_setting.c](#source-32) · [43 Libretro shader guide](#source-43) · [44 Slang shader collection](#source-44) · [45 Overrides and options](#source-45) · [46 Companion profiles v5.8](#source-46) · [47 Run-ahead guide](#source-47)
 
-### Undo one change
-
-Close content, move the added file or pair into a dated backup on the computer, restore any previous pair, then reopen the game. Shader presets, core options and frontend overrides each have their own save and removal action.
-
-Sources · [13 RetroArch menu labels](#source-13) · [26 Shaders and preset scopes](#source-26) · [27 Slang shader presets](#source-27) · [28 Overrides and options](#source-28) · [29 Companion core profiles](#source-29)
+[Contents](#contents) · [Subject index](#subject-index)
 
 <a id="troubleshoot"></a>
 
-## Troubleshooting
+## Troubleshooting and reset
 
-Start with the smallest check that could explain the symptom. Preserve existing saves and configuration before a reset or replacement.
+Preserve any accessible files first. Start with the smallest reversible test. If a game or save disappears, avoid opening more content until you have checked your backup.
 
-| Symptom | Check next |
+| Symptom | First checks |
 | --- | --- |
-| Web service is unreachable | Open RetroArch in the foreground. Use the current IP, browser port 80 or WebDAV port 8080. Check that both devices are on the same trusted LAN and client isolation permits the connection. |
-| The old menu returns | Compare the exact remote filename, look for a numbered duplicate and verify the old running profile had save on quit off. Repeat the [installation](#install) and [read-back check](#transfer). Check XMB and a second profile setting after a full relaunch. |
-| Menu or hotkeys fail | Test L3 + R3 with the supplied profile. Verify that the pad reports both clicks. Check the Hotkey Enable binding and whether Game Focus is active. If Back at the menu root returns you to tvOS, reopen the app. |
-| A playlist entry will not boot | Try the actual file through Load Content. Check core, extension and System/BIOS. For CD, check region and CUE tracks. For arcade, check the matching DAT and any required parent or BIOS archives. |
-| A save or state is missing | Check selected slot, ROM basename, core name and Settings → Directory. Check the computer backup before launching more games. A missing cache file can coexist with restored global settings. |
-| Crackle or uneven motion | Compare the same scene with shaders and optional overrides off. Check HDMI refresh against content and [test the audio buffer](#tuning) separately. |
+| Cannot reach the device | Keep RetroArch visible. Confirm the current IPv4 address and [port](#backup). Check that both devices can communicate on your trusted LAN. Guest isolation can block direct access. |
+| Old profile returns | Check the exact filename and look for a numbered duplicate. Compare the [download](#transfer) again. Confirm the old session had save on quit off. Fully relaunch before saving. |
+| Menu shortcut fails | For v5.8, verify both stick clicks. Check [Hotkey Enable](#input), Game Focus and the controller combo. If Back exits to tvOS, reopen the app. |
+| Game fails to launch | Try **Load Core → Load Content** with the actual file. Check the core, [firmware and dependencies](#discs), region and track paths. If it works directly, inspect the playlist entry. |
+| Progress is missing | Check the ROM basename, core subfolder, slot and [save directories](#paths). Turn Auto Load State off and [test the game save](#recovery). A restored menu alone cannot confirm save recovery. |
+| Icons or text are missing | Check free space and [refresh assets](#paths). Look for other missing cached files before continuing. |
+| Picture or sound stutters | Turn off shaders and overrides. Verify the HDMI rate and test [frame delay and audio](#tuning) separately. |
 
 ### If the configuration locks you out
 
-Back up all accessible files. Close the app, then choose tvOS Settings → Apps → RetroArch → Restore Default Config and reopen it. In v1.22.2 the app clears the settings mirror and attempts to rename the old file to config/RetroArch-HHmm-yyMMdd.cfg. The tvOS default menu combo is Down + Y + L1 + R1. Verify the default menu before restoring a known-good profile.
+Back up everything still reachable. Close RetroArch. In tvOS, select **Settings → Apps → RetroArch → Restore Default Config** and reopen it. Version 1.22.2 clears the saved settings copy and attempts to rename the previous file to `/config/RetroArch-HHmm-yyMMdd.cfg`. The rename can fail. Keep your independent backup.
 
-Sources · [03 RetroArch on iOS and tvOS](#source-03) · [05 Browser upload name collisions](#source-05) · [11 Restore Default Config](#source-11) · [13 RetroArch menu labels](#source-13) · [14 Configuration defaults](#source-14)
+> **Menu shortcut after a reset**  
+> Try **Down + Y + L1 + R1**. On the usual MFi layout, RetroPad Y is the left face button, often Xbox X or PlayStation Square. L1 and R1 are the upper shoulder buttons. Verify navigation before [restoring a known-good profile](#install).
+
+**Sources** · [05 Libretro on tvOS](#source-05) · [14 MFi controller mapping](#source-14) · [16 cocoa_common.m](#source-16) · [18 config.def.h](#source-18) · [19 msg_hash_us.h](#source-19) · [21 GCDWebUploader.m](#source-21) · [22 GCDWebDAVServer.m](#source-22) · [25 ui_cocoatouch.m](#source-25) · [26 tvOS Settings bundle](#source-26) · [29 input_defines.h](#source-29)
+
+[Contents](#contents) · [Subject index](#subject-index)
+
+<a id="verify-the-extracted-release"></a>
 
 <a id="appendix-a"></a>
 
 ## Menu, video and audio
 
-These three groups contain 37 of the 74 assignments in the supplied file. Install [retroarch.cfg](retroarch.cfg) and use this appendix to inspect individual values.
+The first 37 assignments in `retroarch.cfg` control the interface, picture and sound. Use the supplied file for installation. These values are for inspection.
 
-### Menu / UI
+### Menu and interface
 
 ```ini
 menu_driver = "xmb"
@@ -539,21 +613,32 @@ audio_resampler_quality = "3"
 audio_latency = "64"
 ```
 
-**Original retroarch.cfg · SHA-256**
+### Verify the supplied configuration
 
-```text
-650dc805bdb75b8ce57cd0b81a544f17839e28228577ec3cec0ba0f2cbf28b0a
+Run this in fish from the extracted package folder. This checksum covers the original `retroarch.cfg` only. A file saved by RetroArch can have a different digest.
+
+```fish
+set sha 650dc805bdb75b8ce57cd0b81a544f17839e28228577ec3cec0ba0f2cbf28b0a
+printf '%s *retroarch.cfg\n' $sha | sha256sum --check
 ```
 
-The [configuration check](#verify-the-supplied-configuration) uses this digest directly. An in-app save writes a personalized configuration with a different checksum.
+Expected output
+
+```text
+retroarch.cfg: OK
+```
+
+**Sources** · [17 configuration.c](#source-17) · [18 config.def.h](#source-18) · [30 video_defines.h](#source-30) · [31 menu_defines.h](#source-31) · [52 Apple build settings](#source-52)
+
+[Contents](#contents) · [Subject index](#subject-index)
 
 <a id="appendix-b"></a>
 
-## Input, saves and network
+## Latency, input and saves
 
-The remaining 37 assignments cover latency, controller input, saves, network features, optional drivers and logging.
+The remaining 37 assignments include network and logging controls. Personal paths, optional hotkeys and companion overrides are separate.
 
-### Latency / Run Ahead
+### Latency and run-ahead
 
 ```ini
 vrr_runloop_enable = "false"
@@ -575,7 +660,7 @@ input_overlay_enable = "false"
 input_max_users = "4"
 ```
 
-### Saves / Savestates
+### Saves and states
 
 ```ini
 savestate_file_compression = "true"
@@ -591,7 +676,7 @@ savestate_max_keep = "10"
 rewind_enable = "false"
 ```
 
-### Security
+### Network features
 
 ```ini
 network_cmd_enable = "false"
@@ -625,289 +710,304 @@ netplay_use_mitm_server = "false"
 log_verbosity = "false"
 ```
 
-The supplied file contains ten configuration groups. Personal paths, optional hotkeys and core profiles are applied separately after installation.
+> **After installation**  
+> The file disables automatic configuration saves on quit. Save intentional changes with content closed. Back up the personalized file under a new name and keep the original v5.8 file unchanged.
+
+**Sources** · [17 configuration.c](#source-17) · [18 config.def.h](#source-18) · [19 msg_hash_us.h](#source-19) · [27 command.c](#source-27) · [29 input_defines.h](#source-29) · [32 menu_setting.c](#source-32)
+
+[Contents](#contents) · [Subject index](#subject-index)
 
 <a id="sources-platform"></a>
 
-## Platform and implementation sources
+## Apple TV and RetroArch
 
-The numbered links open the corresponding Apple, Libretro or tagged source reference. The links with a v1.22.2 tag point to the source used for this edition.
+These links cover the Apple TV, controller support and the RetroArch frontend. Source code references use the 1.22.2 tag unless identified separately.
 
 <a id="source-01"></a>
 
-### 01 · Apple TV models
-
-Apple Support · Identify your Apple TV model. Match A2737 or A2843 to the ports on your unit.
-
-<https://support.apple.com/en-us/101605>
+**01 · [Apple TV identification](https://support.apple.com/en-us/101605)**  
+Model numbers and storage.
 
 <a id="source-02"></a>
 
-### 02 · RetroArch on the App Store
-
-Apple · US listing, Libretro publisher, version history and tvOS compatibility.
-
-<https://apps.apple.com/us/app/retroarch/id6499539433>
+**02 · [Technical specifications](https://support.apple.com/en-us/111839)**  
+A15 Bionic and physical connections.
 
 <a id="source-03"></a>
 
-### 03 · RetroArch on iOS and tvOS
-
-Libretro Docs · Adding content, the web uploader, WebDAV, purgeable storage and JIT.
-
-<https://docs.libretro.com/guides/install-ios/#tvos>
+**03 · [Apple release history](https://support.apple.com/en-us/100100)**  
+tvOS 27 and 27.2.1 dates and devices.
 
 <a id="source-04"></a>
 
-### 04 · Saving the running configuration
-
-RetroArch v1.22.2 · retroarch.c, quit handling. The running save-on-quit setting controls the write.
-
-<https://github.com/libretro/RetroArch/blob/v1.22.2/retroarch.c#L8658-L8675>
+**04 · [US App Store for Apple TV](https://apps.apple.com/us/app/retroarch/id6499539433?platform=tv)**  
+Publisher, history and OS minimum.
 
 <a id="source-05"></a>
 
-### 05 · Browser upload name collisions
-
-RetroArch v1.22.2 · GCDWebUploader.m, collision handling for the browser uploader.
-
-<https://github.com/libretro/RetroArch/blob/v1.22.2/pkg/apple/WebServer/GCDWebUploader/GCDWebUploader.m#L206-L221>
+**05 · [Libretro on tvOS](https://docs.libretro.com/guides/install-ios/#tvos)**  
+Transfers, cache behavior and JIT.
 
 <a id="source-06"></a>
 
-### 06 · WebDAV file replacement
-
-RetroArch v1.22.2 · GCDWebDAVServer.m, PUT handling for an existing file.
-
-<https://github.com/libretro/RetroArch/blob/v1.22.2/pkg/apple/WebServer/GCDWebDAVServer/GCDWebDAVServer.m#L213-L252>
+**06 · [Force quit an app](https://support.apple.com/en-ca/guide/tv/atvb39f389ec/27/tvos/27)**  
+App switcher and swipe gesture.
 
 <a id="source-07"></a>
 
-### 07 · Files and user defaults
-
-RetroArch v1.22.2 · configuration.c, registered keys, main-config save and fallback to user defaults.
-
-<https://github.com/libretro/RetroArch/blob/v1.22.2/configuration.c>
+**07 · [Bluetooth on Apple TV](https://support.apple.com/guide/tv/connect-bluetooth-devices-atvbbf148994/tvos)**  
+Pairing from Control Center.
 
 <a id="source-08"></a>
 
-### 08 · tvOS configuration mirror
-
-RetroArch v1.22.2 · cocoa_common.m, restoring settings, extracting assets and updating the mirror.
-
-<https://github.com/libretro/RetroArch/blob/v1.22.2/ui/drivers/cocoa/cocoa_common.m#L1046-L1070>
+**08 · [Apple controller limits](https://support.apple.com/en-us/111099)**  
+Bluetooth audio and Buddy Controller.
 
 <a id="source-09"></a>
 
-### 09 · Apple frontend directories
-
-RetroArch v1.22.2 · platform_darwin.m, default system, saves, states, configuration and playlist paths.
-
-<https://github.com/libretro/RetroArch/blob/v1.22.2/frontend/drivers/platform_darwin.m#L385-L423>
+**09 · [PlayStation controllers](https://support.apple.com/en-us/111100)**  
+DualSense and DualShock 4 pairing.
 
 <a id="source-10"></a>
 
-### 10 · Quit an Apple TV app
-
-Apple TV User Guide · App switcher and the gesture to close an app.
-
-<https://support.apple.com/guide/tv/atvb39f389ec/tvos>
+**10 · [Xbox controllers](https://support.apple.com/en-us/111101)**  
+Wireless models and Connect button.
 
 <a id="source-11"></a>
 
-### 11 · Restore Default Config
-
-RetroArch v1.22.2 · ui_cocoatouch.m, the next-launch reset and timestamped backup filename.
-
-<https://github.com/libretro/RetroArch/blob/v1.22.2/ui/drivers/ui_cocoatouch.m#L786-L816>
+**11 · [8BitDo Pro 2 Bluetooth](https://manual.8bitdo.com/pro2/pro2_bluetooth_apple.html)**  
+Apple mode and first pairing.
 
 <a id="source-12"></a>
 
-### 12 · Pair game controllers
-
-Apple Support · Pairing, wireless controller limits and the Bluetooth audio exception.
-
-<https://support.apple.com/en-us/111099>
+**12 · [SteelSeries Nimbus+](https://steelseries.com/gaming-controllers/nimbus)**  
+Apple TV support and stick buttons.
 
 <a id="source-13"></a>
 
-### 13 · RetroArch menu labels
-
-RetroArch v1.22.2 · msg_hash_us.h, English menu labels and descriptions.
-
-<https://github.com/libretro/RetroArch/blob/v1.22.2/intl/msg_hash_us.h>
+**13 · [Apple TV video settings](https://support.apple.com/guide/tv/atvb553e7afe/tvos)**  
+Format, HDMI output and chroma.
 
 <a id="source-14"></a>
 
-### 14 · Configuration defaults
-
-RetroArch v1.22.2 · config.def.h, including Save Configuration on Quit and Auto Load State.
-
-<https://github.com/libretro/RetroArch/blob/v1.22.2/config.def.h>
-
-<a id="sources-cores"></a>
-
-## Core and workflow sources
-
-Core availability, firmware status, controller behavior and frame pacing can be checked on the Apple TV using the tests in this guide.
+**14 · [MFi controller mapping](https://github.com/libretro/retroarch-joypad-autoconfig/blob/master/mfi/MFi_Controller.cfg)**  
+RetroPad face and shoulder labels.
 
 <a id="source-15"></a>
 
-### 15 · Cartridge and disc core metadata
-
-Libretro · Core information files, extensions and firmware. The installed app determines available cores.
-
-<https://github.com/libretro/libretro-core-info>
+**15 · [WebServer.m](https://github.com/libretro/RetroArch/blob/v1.22.2/pkg/apple/WebServer/WebServer.m#L26-L64)**  
+Shared cache root and ports 80 and 8080.
 
 <a id="source-16"></a>
 
-### 16 · Playlist database names
-
-Libretro Database · Match the System Name to the .rdb filename without the extension.
-
-<https://github.com/libretro/libretro-database/tree/master/rdb>
+**16 · [cocoa_common.m](https://github.com/libretro/RetroArch/blob/v1.22.2/ui/drivers/cocoa/cocoa_common.m#L752-L790)**  
+Server startup and welcome prompt.
 
 <a id="source-17"></a>
 
-### 17 · mGBA
-
-Libretro Docs · Optional Game Boy, Game Boy Color and Game Boy Advance BIOS filenames.
-
-<https://docs.libretro.com/library/mgba/>
+**17 · [configuration.c](https://github.com/libretro/RetroArch/blob/v1.22.2/configuration.c)**  
+Key readers, paths and settings backup.
 
 <a id="source-18"></a>
 
-### 18 · Genesis Plus GX
-
-Libretro Docs · Mega Drive, Master System and Sega CD support, including regional firmware.
-
-<https://docs.libretro.com/library/genesis_plus_gx/>
+**18 · [config.def.h](https://github.com/libretro/RetroArch/blob/v1.22.2/config.def.h)**  
+Menu combo and auto-load defaults.
 
 <a id="source-19"></a>
 
-### 19 · Beetle PCE Fast
-
-Libretro Docs · HuCard and CD formats, system cards and firmware identification.
-
-<https://docs.libretro.com/library/beetle_pce_fast/>
+**19 · [msg_hash_us.h](https://github.com/libretro/RetroArch/blob/v1.22.2/intl/msg_hash_us.h)**  
+English labels and setting descriptions.
 
 <a id="source-20"></a>
 
-### 20 · FinalBurn Neo
-
-Libretro Docs · Compatible sets, parent dependencies, BIOS lookup paths and DAT matching.
-
-<https://docs.libretro.com/library/fbneo/>
+**20 · [retroarch.c](https://github.com/libretro/RetroArch/blob/v1.22.2/retroarch.c#L8658-L8675)**  
+Saving on exit in the current session.
 
 <a id="source-21"></a>
 
-### 21 · FBNeo arcade DATs
-
-FBNeo · Current definitions. Select a DAT corresponding to your installed core revision.
-
-<https://github.com/libretro/FBNeo/tree/master/dats>
+**21 · [GCDWebUploader.m](https://github.com/libretro/RetroArch/blob/v1.22.2/pkg/apple/WebServer/GCDWebUploader/GCDWebUploader.m#L206-L221)**  
+Duplicate browser uploads.
 
 <a id="source-22"></a>
 
-### 22 · Manual scanner
-
-Libretro · Manual scanner reference for extension filters, DATs and playlist overwrite.
-
-<https://www.libretro.com/index.php/retroarch-1-8-2-released/>
+**22 · [GCDWebDAVServer.m](https://github.com/libretro/RetroArch/blob/v1.22.2/pkg/apple/WebServer/GCDWebDAVServer/GCDWebDAVServer.m#L182-L252)**  
+GET and PUT behavior and status codes.
 
 <a id="source-23"></a>
 
-### 23 · Importing content
-
-Libretro Docs · Databases, playlist menus and scan entry points.
-
-<https://docs.libretro.com/guides/import-content/>
+**23 · [platform_darwin.m](https://github.com/libretro/RetroArch/blob/v1.22.2/frontend/drivers/platform_darwin.m#L385-L437)**  
+Default directories on Apple devices.
 
 <a id="source-24"></a>
 
-### 24 · Disc images
-
-Libretro Docs · How CUE descriptors, BIN tracks, CHD files and multidisc sets fit together.
-
-<https://docs.libretro.com/guides/disc-images/>
+**24 · [cocoa_common.m](https://github.com/libretro/RetroArch/blob/v1.22.2/ui/drivers/cocoa/cocoa_common.m#L1046-L1070)**  
+Fallback to the tvOS settings copy.
 
 <a id="source-25"></a>
 
-### 25 · Apple TV video settings
-
-Apple TV User Guide · Format, chroma, HDMI output, Match Content and display compatibility.
-
-<https://support.apple.com/guide/tv/atvb553e7afe/tvos>
+**25 · [ui_cocoatouch.m](https://github.com/libretro/RetroArch/blob/v1.22.2/ui/drivers/ui_cocoatouch.m#L786-L816)**  
+Reset and timestamped rename.
 
 <a id="source-26"></a>
 
-### 26 · Shaders and preset scopes
+**26 · [tvOS Settings bundle](https://github.com/libretro/RetroArch/blob/v1.22.2/pkg/apple/tvOS/Settings.bundle/Root.plist#L9-L18)**  
+Restore Default Config switch.
 
-Libretro Docs · Load, modify and save shader presets at global, core, directory or game scope.
+[Contents](#contents) · [Subject index](#subject-index)
 
-<https://docs.libretro.com/guides/shaders/>
+<a id="sources-cores"></a>
+
+## Cores, settings and tools
+
+Check the device for installed cores and current menu labels. Repository catalogs can change independently of the App Store build.
 
 <a id="source-27"></a>
 
-### 27 · Slang shader presets
-
-Libretro · crt/zfast-crt.slangp and handheld/lcd-grid-v2.slangp in the shader collection.
-
-<https://github.com/libretro/slang-shaders>
+**27 · [command.c](https://github.com/libretro/RetroArch/blob/v1.22.2/command.c#L1614-L1775)**  
+Save-state indexing and rotation.
 
 <a id="source-28"></a>
 
-### 28 · Overrides and options
-
-Libretro Docs · Global, core, directory and game settings, input remaps and .opt files.
-
-<https://docs.libretro.com/guides/overrides/>
+**28 · [menu_displaylist.c](https://github.com/libretro/RetroArch/blob/v1.22.2/menu/menu_displaylist.c)**  
+Save-state and latency menu visibility.
 
 <a id="source-29"></a>
 
-### 29 · Companion core profiles
-
-Ryan Musante · Separately distributed v5.8 per-core settings at a fixed repository revision.
-
-<https://github.com/ryanmusante/retroarch-configs/tree/37f0fb07341352e594c8ae4cfb5ec1806d24c04d>
+**29 · [input_defines.h](https://github.com/libretro/RetroArch/blob/v1.22.2/input/input_defines.h#L213-L224)**  
+Controller combo number 2.
 
 <a id="source-30"></a>
 
-### 30 · Apple gamepad driver
+**30 · [video_defines.h](https://github.com/libretro/RetroArch/blob/v1.22.2/gfx/video_defines.h#L40-L85)**  
+Aspect ratio and integer scaling.
 
-RetroArch v1.22.2 · mfi_joypad.m, system gesture preferences for the Home, Menu and Options buttons.
+<a id="source-31"></a>
 
-<https://github.com/libretro/RetroArch/blob/v1.22.2/input/drivers_joypad/mfi_joypad.m#L216-L250>
+**31 · [menu_defines.h](https://github.com/libretro/RetroArch/blob/v1.22.2/menu/menu_defines.h#L313-L335)**  
+XMB theme number 20.
 
-## Additional platform and controller references
+<a id="source-32"></a>
 
-Apple’s hardware specifications identify the A15 Bionic. Its controller guide covers assigning two controllers to one player through Buddy Controller.
+**32 · [menu_setting.c](https://github.com/libretro/RetroArch/blob/v1.22.2/menu/menu_setting.c#L16533-L16570)**  
+Shared latency frame count.
 
-- [Apple TV 4K (3rd generation) technical specifications](https://support.apple.com/en-us/111839)
-- [Connect game controllers to Apple TV](https://support.apple.com/guide/tv/atvbc9f8f810/tvos)
-- [RetroArch v1.22.2 Apple web-service setup and port selection](https://github.com/libretro/RetroArch/blob/v1.22.2/pkg/apple/WebServer/WebServer.m#L26-L64)
+<a id="source-33"></a>
 
-The original project also cited three individual issue reports. Compare the reported app version, controller and reproduction conditions with your own setup.
+**33 · [Libretro core metadata](https://github.com/libretro/libretro-core-info)**  
+Supported extensions and firmware.
 
-- [Three-controller recognition report, issue 16685](https://github.com/libretro/RetroArch/issues/16685)
-- [Input from another pad reaching player one, issue 18447](https://github.com/libretro/RetroArch/issues/18447)
-- [Back button returning to tvOS, issue 18286](https://github.com/libretro/RetroArch/issues/18286)
+<a id="source-34"></a>
+
+**34 · [Libretro database](https://github.com/libretro/libretro-database/tree/master/rdb)**  
+System names from RDB filenames.
+
+<a id="source-35"></a>
+
+**35 · [Apple core selection](https://github.com/libretro/RetroArch/blob/v1.22.2/pkg/apple/update-cores.sh#L176-L296)**  
+App Store build candidates.
+
+<a id="source-36"></a>
+
+**36 · [mGBA](https://docs.libretro.com/library/mgba/)**  
+Optional firmware and boot options.
+
+<a id="source-37"></a>
+
+**37 · [Genesis Plus GX](https://docs.libretro.com/library/genesis_plus_gx/)**  
+Regional BIOS hashes and backup RAM.
+
+<a id="source-38"></a>
+
+**38 · [Beetle PCE Fast](https://docs.libretro.com/library/beetle_pce_fast/)**  
+Disc firmware and system cards.
+
+<a id="source-39"></a>
+
+**39 · [FinalBurn Neo](https://docs.libretro.com/library/fbneo/)**  
+Set dependencies and BIOS search.
+
+<a id="source-40"></a>
+
+**40 · [FBNeo DAT files](https://github.com/libretro/FBNeo/tree/master/dats)**  
+Arcade XML naming and revisions.
+
+<a id="source-41"></a>
+
+**41 · [Manual scan implementation](https://github.com/libretro/RetroArch/blob/v1.22.2/tasks/task_manual_content_scan.c#L241-L467)**  
+Validation, overwrite and M3U cleanup.
+
+<a id="source-42"></a>
+
+**42 · [Disc images](https://docs.libretro.com/guides/disc-images/)**  
+CUE sheets, CHD and M3U playlists.
+
+<a id="source-43"></a>
+
+**43 · [Libretro shader guide](https://docs.libretro.com/guides/shaders/)**  
+Loading, saving and preset priority.
+
+<a id="source-44"></a>
+
+**44 · [Slang shader collection](https://github.com/libretro/slang-shaders)**  
+CRT and handheld preset trees.
+
+<a id="source-45"></a>
+
+**45 · [Overrides and options](https://docs.libretro.com/guides/overrides/)**  
+Configuration scope and priority.
+
+<a id="source-46"></a>
+
+**46 · [Companion profiles v5.8](https://github.com/ryanmusante/retroarch-configs/tree/37f0fb07341352e594c8ae4cfb5ec1806d24c04d)**  
+Ryan Musante, revision 37f0fb0.
+
+<a id="source-47"></a>
+
+**47 · [Run-ahead guide](https://docs.libretro.com/guides/runahead/)**  
+Internal lag and core requirements.
+
+<a id="source-48"></a>
+
+**48 · [curl manual](https://curl.se/docs/manpage.html)**  
+Transfers, proxy bypass and status.
+
+<a id="source-49"></a>
+
+**49 · [fish command reference](https://fishshell.com/docs/current/cmds/and.html)**  
+Conditional execution with and.
+
+<a id="source-50"></a>
+
+**50 · [GNOME GVfs](https://github.com/GNOME/gvfs/blob/5c598f1a72447b7a48c18ba50ad12ec310fe6d1f/test/gvfs-test#L1495-L1498)**  
+DAV addresses in the test suite.
+
+<a id="source-51"></a>
+
+**51 · [KDE KIO](https://github.com/KDE/kio/blob/5c398cd73ecd32cb88d71042307d051bd95434fa/docs/kioworker6/webdav/index.docbook#L25-L28)**  
+Dolphin WebDAV address format.
+
+<a id="source-52"></a>
+
+**52 · [Apple build settings](https://github.com/libretro/RetroArch/blob/v1.22.2/pkg/apple/BaseConfig.xcconfig)**  
+Metal, MFi, CoreAudio and Slang.
+
+[Contents](#contents) · [Subject index](#subject-index)
 
 <a id="edition"></a>
 
 ## Edition notes and license
 
-Documentation edition 4 accompanies the v5.8 configuration release dated 29 October 2026 in the supplied project history.
+This independent guide by Ryan Musante accompanies the v5.8 global profile, dated October 29, 2026 in the project history. Documentation edition 5 was reviewed on December 12, 2026.
 
-### Scope of the audit
+### Scope and confidence
 
-**[high] File and source checks.** The 74 settings were checked against the supplied file and the RetroArch v1.22.2 configuration reader. The thirteen playlist names were compared with Libretro’s database. The local transfer test exercised file backup, replacement, read-back comparison and failure handling.
+**[high] Files and sources.** All 74 assignments match the supplied profile and have readers in the tagged source. The 13 playlist names match the database. The transfer procedure passed 29 tests against a local HTTP simulator, including failures before and after a write.
 
-**[medium] Applicability to your setup.** The procedures follow the documented Apple frontend. This edition was audited off-device. Follow the [first-game check](#first-game-check) and [save recovery test](#restore-one-game) on your device. Use the [output and latency tests](#tuning) with your own display. Performance and latency depend on the hardware, core and game.
+**[medium] Device behavior.** This review used documentation, code and local tests. It did not include a physical Apple TV. Confirm core availability, input, game saves and playback on your equipment. Results can vary by title, firmware, core and display.
 
-### About this guide
+### Distribution
 
-Ryan Musante’s independent community guide covers the App Store version of RetroArch. Apple and Libretro publish their own product documentation. The [release history](CHANGELOG.md) records the five-file packaging update.
+The five files are this guide, `README.md`, `CHANGELOG.md`, `LICENSE` and `retroarch.cfg`. The configuration and license retain their original bytes. Bring your own authorized games and firmware. The optional companion profiles are available separately.
 
 ### MIT License
 
@@ -918,3 +1018,86 @@ Permission is hereby granted, free of charge, to any person obtaining a copy of 
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+[Contents](#contents) · [Subject index](#subject-index)
+
+## Subject index
+
+Select a page number to go directly to that topic. The first page lists the sections in reading order.
+
+| Subject | PDF pages and linked sections |
+| --- | --- |
+| A15 Bionic | [2](#first-game) |
+| Arcade DAT | [9](#discs), [10](#scan) |
+| Aspect ratio | [12](#profile), [13](#tuning), [16](#appendix-a) |
+| Assets, missing | [6](#paths), [15](#troubleshoot) |
+| Audio buffer | [12](#profile), [13](#tuning), [16](#appendix-a) |
+| Auto Load State | [7](#recovery), [12](#profile) |
+| Automatic states | [3](#backup), [7](#recovery), [17](#appendix-b) |
+| Backups | [3](#backup), [4](#install), [7](#recovery) |
+| Beetle PCE Fast | [8](#cartridges), [9](#discs) |
+| BIOS directories | [6](#paths), [8](#cartridges), [9](#discs) |
+| Bluetooth audio | [11](#input) |
+| Browser uploads | [3](#backup), [4](#install) |
+| Buddy Controller | [11](#input) |
+| Cache loss | [3](#backup), [7](#recovery), [15](#troubleshoot) |
+| CHD files | [9](#discs), [10](#scan) |
+| Checksums | [5](#transfer), [9](#discs), [16](#appendix-a) |
+| Cloud sync | [3](#backup), [12](#profile), [17](#appendix-b) |
+| Companion profiles | [14](#shaders), [19](#sources-cores) |
+| Configuration, global | [4](#install), [5](#transfer), [12](#profile) |
+| Controller pairing | [2](#first-game), [11](#input) |
+| Core Information | [8](#cartridges), [13](#tuning) |
+| Core options | [14](#shaders) |
+| Crackling sound | [13](#tuning), [15](#troubleshoot) |
+| CUE sheets | [9](#discs), [10](#scan) |
+| Default configuration | [15](#troubleshoot) |
+| Device Index | [11](#input) |
+| Directories | [6](#paths), [7](#recovery) |
+| Display settings | [13](#tuning) |
+| Favorites and History | [3](#backup), [12](#profile), [16](#appendix-a) |
+| FinalBurn Neo | [9](#discs), [10](#scan) |
+| Firmware | [6](#paths), [8](#cartridges), [9](#discs) |
+| Fish installer | [5](#transfer) |
+| Frame delay | [12](#profile), [13](#tuning) |
+| Game Boy family | [8](#cartridges) |
+| Game Focus | [12](#profile), [15](#troubleshoot) |
+| Genesis Plus GX | [8](#cartridges), [9](#discs) |
+| Gray Dark theme | [4](#install), [12](#profile) |
+| HDMI output | [13](#tuning) |
+| Hotkeys | [11](#input), [15](#troubleshoot) |
+| Integer scaling | [12](#profile), [13](#tuning) |
+| L3 + R3 | [4](#install), [11](#input), [15](#troubleshoot) |
+| Latency | [13](#tuning), [17](#appendix-b) |
+| License | [20](#edition) |
+| M3U playlists | [9](#discs), [10](#scan) |
+| Manual Scan | [8](#cartridges), [9](#discs), [10](#scan) |
+| Menu shortcut | [11](#input), [15](#troubleshoot) |
+| Mesen | [8](#cartridges), [14](#shaders) |
+| Metal | [12](#profile), [16](#appendix-a) |
+| mGBA | [8](#cartridges) |
+| Model numbers | [2](#first-game) |
+| Mupen64Plus-Next | [8](#cartridges), [14](#shaders) |
+| Neo Geo | [9](#discs), [10](#scan) |
+| Nintendo 64 | [8](#cartridges), [14](#shaders) |
+| Overrides | [14](#shaders) |
+| Playlists, rebuilding | [10](#scan) |
+| Preemptive frames | [12](#profile), [13](#tuning) |
+| Profile, rollback | [4](#install), [5](#transfer) |
+| Quick Menu | [2](#first-game), [7](#recovery), [11](#input) |
+| Read-back check | [4](#install), [5](#transfer) |
+| Reset, lost access | [15](#troubleshoot) |
+| Run-ahead | [13](#tuning), [14](#shaders) |
+| Save Configuration on Quit | [4](#install) |
+| Save states | [3](#backup), [7](#recovery), [17](#appendix-b) |
+| SaveRAM | [7](#recovery), [12](#profile), [14](#shaders) |
+| Sega CD | [9](#discs), [10](#scan) |
+| SHA-256 | [5](#transfer), [16](#appendix-a) |
+| Shaders | [13](#tuning), [14](#shaders) |
+| System Name | [8](#cartridges), [9](#discs), [10](#scan) |
+| TurboGrafx-CD | [9](#discs) |
+| tvOS version | [2](#first-game) |
+| WebDAV | [3](#backup), [4](#install), [5](#transfer) |
+| XMB | [4](#install), [12](#profile), [16](#appendix-a) |
+
+[Contents](#contents)

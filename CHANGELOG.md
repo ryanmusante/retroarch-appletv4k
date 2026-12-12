@@ -1,35 +1,62 @@
 # Changelog
 
-This history follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/). Edition and revision entries track the guide and its ZIP. Numbered releases track the global configuration and identify the matching companion release. Dates use YYYY-MM-DD. Verification notes describe the checks performed for each release.
+Documentation editions track the guide and its packaging. Numbered releases track the configuration. Entries follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) conventions. Dates use YYYY-MM-DD.
 
 ## Unreleased
+
+<a id="edition-5"></a>
+
+## Edition 5 - 2026-12-12
+
+This documentation revision preserves v5.8 and the MIT license byte for byte. The [21-page guide](RetroArch_Apple_TV_4K_v5.8_Edition_5.pdf) and [README](README.md) share a table of contents, an alphabetical index, source numbers and configuration examples.
+
+### Added
+
+- Added a [pre-installation check](README.md#backup) for Favorites, History, rotating states and cloud sync.
+- Added a [subject index](README.md#subject-index), model and pairing details, a firmware identification example and checks for shader and core overrides.
+
+### Changed
+
+- Separated the tvOS target, the App Store minimum and the dated version checks.
+- Updated the [transfer procedure](README.md#transfer) to stage a verified copy, ignore personal curl defaults and proxies, check response codes and preserve the first backup.
+- Clarified the settings fallback, archive naming, timing tests and the limits of a source-based review.
+
+### Fixed
+
+- Removed a dependency on repeated spaces when copying the SHA-256 check from the PDF.
+- Corrected the save-state submenu, slot timing, reset button labels and advice for [repeat scans](README.md#scan).
+- Aligned the package inventory and all page references with this edition.
+
+## Historical record
+
+Earlier entries describe their own archives, prior checks and then-current versions. Their counts, filenames and test results are historical. For installation, use the [current guide](README.md#start-here). The v5.5 entry reports the date used by the project. The [US App Store](https://apps.apple.com/us/app/retroarch/id6499539433?platform=tv) dates its 1.22.2 version to November 18, 2025.
 
 <a id="edition-4-package"></a>
 
 ## Edition 4 (package update) - 2026-12-06
 
-The five files in this ZIP are `RetroArch_Apple_TV_4K_v5.8_Edition_4.pdf`, `README.md`, `CHANGELOG.md`, `LICENSE` and `retroarch.cfg`. The license and configuration match the initial Edition 4 files byte for byte.
+The five files in that distribution were `RetroArch_Apple_TV_4K_v5.8_Edition_4.pdf`, `README.md`, `CHANGELOG.md`, `LICENSE` and `retroarch.cfg`. The license and configuration matched the initial Edition 4 files byte for byte.
 
 ### Added
 
-- Added a [README starting point](README.md#start-here) for first installation, profile replacement, configuration rollback and game-save recovery.
-- Documented how to [restore a personal configuration](README.md#rollback) using the installer’s off-device `original.cfg` backup. The [game recovery procedure](README.md#recovery) covers in-game saves and save states separately.
-- Added an archive integrity check with `unzip -t` alongside the [configuration check](README.md#verify-the-supplied-configuration).
+- Added a README starting point for first installation, profile replacement, configuration rollback and game-save recovery.
+- Documented how to restore a personal configuration using the installer’s off-device `original.cfg` backup. The game recovery procedure covers in-game saves and save states separately.
+- Added an archive integrity check with `unzip -t` alongside the configuration check.
 
 ### Changed
 
 - Updated the README inventory to explain the purpose of each file and where to find the optional companion profiles.
-- Updated the [configuration check](README.md#verify-the-supplied-configuration) and [WebDAV transfer](README.md#transfer) to use the published SHA-256 digest directly. Missing or modified input stops the transfer before the first network request. The supplied 74-setting file has digest `650dc805bdb75b8ce57cd0b81a544f17839e28228577ec3cec0ba0f2cbf28b0a`.
+- Updated the configuration check and WebDAV transfer to use the published SHA-256 digest directly. Missing or modified input stopped the transfer before the first network request. The supplied 74-setting file has digest `650dc805bdb75b8ce57cd0b81a544f17839e28228577ec3cec0ba0f2cbf28b0a`.
 - Reorganized the release history by date and type of change while retaining the documentation revisions and the v5.4 through v5.8 configuration releases.
-- Standardized ZIP member dates and permissions. Packaging the same five files now produces an identical archive without local ownership metadata.
+- Standardized ZIP member dates and permissions. Packaging the same five files then produced an identical archive without local ownership metadata.
 
 ### Fixed
 
-- Corrected PDF pages 4, 15 and 19 to match the five-file package. They now describe the direct configuration check, identify the file covered by the printed digest and give the current inventory. The README links [each page to the corresponding instructions](README.md#using-the-pdf-alongside-this-readme).
+- Corrected PDF pages 4, 15 and 19 to match the five-file package. They described the direct configuration check, identified the file covered by the printed digest and gave the inventory. The README linked each page to the corresponding instructions.
 - Gave the README’s appendix heading for input bindings its own link target so the controller instructions and the list of settings can be addressed separately.
-- The transfer now prints the original configuration’s backup path before replacing the remote file. Added recovery steps for failed uploads and failed read-back checks.
+- The transfer printed the original configuration’s backup path before replacing the remote file. Added recovery steps for failed uploads and failed read-back checks.
 - Clarified when to use the supplied-file installer and how to refresh the tvOS settings mirror after restoring a personal configuration.
-- Made the first-game save-state check conditional on core support. The recovery drill checks in-game progress with Auto Load State off and restores emulator states separately.
+- Made the first-game save-state check conditional on core support. The recovery drill checked in-game progress with Auto Load State off and restored emulator states separately.
 - Corrected the shared frame-count setting for run-ahead and preemptive frames. Documented the two settings that control loading of optional companion configuration and core options.
 - Corrected the reading order of 22 inline PDF page references for assistive technology. Revised the shader and Apple gamepad source descriptions to match what the cited passages cover.
 
@@ -148,7 +175,7 @@ Released alongside `retroarch-configs` v5.6 after reviewing upstream source and 
 **Checks recorded for v5.6**
 
 - Checked model A2737 against Apple article 101605, which identified it as the 64 GB Wi-Fi model without Ethernet. Checked the 500 KB `NSUserDefaults` limit in the *App Programming Guide for tvOS*.
-- Checked **Settings → Remotes and Devices → Bluetooth** in the *tvOS User Guide*. The mFi autoconfiguration mapped Menu Toggle to Home (button 16).
+- Checked **Settings → Remotes and Devices → Bluetooth** in the *tvOS User Guide*. The MFi autoconfiguration mapped Menu Toggle to Home (button 16).
 - Checked supported extensions and BIOS names against `libretro-core-info` and verified that `zfast-crt` and `lcd-grid-v2` were single-pass shaders. All README links resolved, and the section counts totaled 74 configuration keys.
 
 ### Changed
@@ -170,7 +197,7 @@ Released alongside `retroarch-configs` v5.6 after reviewing upstream source and 
 
 ## 5.5 - 2026-09-26
 
-Released alongside `retroarch-configs` v5.5 following a review of upstream changes and tvOS 27. The release notes recorded tvOS 27 general availability on 2026-09-14, support for second- and third-generation Apple TV 4K and a successful on-device RetroArch launch. They identified RetroArch v1.22.2, dated 2025-11-20, as the latest version at that time. The README contained 15,262 bytes and 282 lines.
+Released alongside `retroarch-configs` v5.5 following a review of upstream changes and tvOS 27. The release notes recorded tvOS 27 general availability on 2026-09-14, support for second- and third-generation Apple TV 4K and a successful on-device RetroArch launch. They identified RetroArch v1.22.2, dated 2025-11-20, as the cited version at that time. The README contained 15,262 bytes and 282 lines.
 
 **Checks recorded for v5.5**
 
