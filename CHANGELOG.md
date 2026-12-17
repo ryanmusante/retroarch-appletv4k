@@ -1,255 +1,222 @@
 # Changelog
 
-Documentation editions track the guide and its packaging. Numbered releases track the configuration. Entries follow [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) conventions. Dates use YYYY-MM-DD.
+This changelog follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/).
+Editions track the RetroArch Apple TV guide and its packaging. Numbered releases track the global configuration.
 
 ## Unreleased
+
+The 2026-12-15 corrections and 2026-12-16 expansion left all 74 v5.8 settings and the MIT license unchanged.
+
+### Added
+
+- Expanded the [Edition 5 guide](RetroArch_Apple_TV_4K_v5.8_Edition_5.pdf) from 21 to 25 pages on 2026-12-16 without renumbering earlier pages.
+- Added a [two-file backup check](README.md#private-copy) on page 22 and a [multidisc playlist repair](README.md#disc-swap) on page 23.
+- Added [two-player setup](README.md#two-players) on page 24 and [frame counts](README.md#frame-test) for [run-ahead tuning](README.md#tuning) on page 25.
+- Identified the [private backup folder](README.md#backup) and explained how [two copies of one game](README.md#keep-two-versions-of-a-game-separate) can share saves and automatic states.
+- Added the [companion setup order](README.md#pairing-with-retroarch-configs) and [exceptions for FinalBurn Neo, Sega CD and Nintendo 64](README.md#shaders). [Source 46](README.md#source-46) points to v5.8 at `fe74359`.
+
+### Changed
+
+- Clarified the [paired setup](README.md#pairing-with-retroarch-configs) on 2026-12-17. Both trials use the same NES game and Mesen, with separate checks for shared and per-core options.
+- Clarified the [audio latency request](README.md#diagnose-crackle-before-lowering-latency) and when the warning switch is visible. Updated navigation labels and the [guide checksum](README.md#verify-the-guide).
+- Updated the tvOS reference to 27.3 and distinguished the 1.22.2 HDR setting from the development version.
+- Identified [three loading switches](README.md#existing-core-settings) to record before replacing the global file. Clarified when to keep shared options and skip `Mesen.opt`.
+- Documented when Sega CD writes backup memory. Revised [page 7](RetroArch_Apple_TV_4K_v5.8_Edition_5.pdf#page=7) to [check for a fresh start](README.md#fresh-start) when a playlist can resume a state.
+
+### Fixed
+
+- Placed the contents entries for pages 22–25 before the byline and date in the cover’s reading order. The printed layout is unchanged.
+- Updated the [backup examples](README.md#private-copy) on pages 7 and 22 to reject two empty downloads before comparing their contents.
+- Revised the [first-game test](README.md#first-game) to protect existing saves, copy the automatic state before closing and test the in-game save with Auto Load State off.
+- Tightened the [WebDAV installer](README.md#transfer) on 2026-12-15. It requires a complete quoted menu or video driver setting and stops before upload if two downloads differ or the backup fails validation. The revision passed 50 local checks.
+- Restored the [pre-import checks](README.md#acceptance-checklist) with expected results, historical controller references and links to manual scanning and PDF corrections.
+- Matched mGBA and Beetle PCE Fast BIOS labels to the menus. Repaired the recovery link and added PDF/UA-1 metadata. Automated checks passed. Screen-reader use remained untested.
 
 <a id="edition-5"></a>
 
 ## Edition 5 - 2026-12-12
 
-This documentation revision preserves v5.8 and the MIT license byte for byte. The [21-page guide](RetroArch_Apple_TV_4K_v5.8_Edition_5.pdf) and [README](README.md) share a table of contents, an alphabetical index, source numbers and configuration examples.
-
 ### Added
 
-- Added a [pre-installation check](README.md#backup) for Favorites, History, rotating states and cloud sync.
-- Added a [subject index](README.md#subject-index), model and pairing details, a firmware identification example and checks for shader and core overrides.
+- Added a [subject index](README.md#subject-index), numbered sources, controller pairing, firmware identification and shader checks to the 21-page guide and [README](README.md).
+- Added a [backup checklist](README.md#backup) for Favorites, History, rotating states and cloud sync.
 
 ### Changed
 
-- Separated the tvOS target, the App Store minimum and the dated version checks.
-- Updated the [transfer procedure](README.md#transfer) to stage a verified copy, ignore personal curl defaults and proxies, check response codes and preserve the first backup.
-- Clarified the settings fallback, archive naming, timing tests and the limits of a source-based review.
+- Separated the tvOS target from the App Store minimum and dated version checks.
+- Revised the [installer](README.md#transfer) to stage a verified copy, bypass personal curl settings and proxies, check responses and preserve the first backup. This version passed 29 local checks.
 
 ### Fixed
 
-- Removed a dependency on repeated spaces when copying the SHA-256 check from the PDF.
-- Corrected the save-state submenu, slot timing, reset button labels and advice for [repeat scans](README.md#scan).
-- Aligned the package inventory and all page references with this edition.
-
-## Historical record
-
-Earlier entries describe their own archives, prior checks and then-current versions. Their counts, filenames and test results are historical. For installation, use the [current guide](README.md#start-here). The v5.5 entry reports the date used by the project. The [US App Store](https://apps.apple.com/us/app/retroarch/id6499539433?platform=tv) dates its 1.22.2 version to November 18, 2025.
+- Made the PDF checksum command tolerate changes in spacing when copied.
+- Corrected state-slot timing, menu and reset labels, package references and [repeat scans](README.md#scan).
 
 <a id="edition-4-package"></a>
 
 ## Edition 4 (package update) - 2026-12-06
 
-The five files in that distribution were `RetroArch_Apple_TV_4K_v5.8_Edition_4.pdf`, `README.md`, `CHANGELOG.md`, `LICENSE` and `retroarch.cfg`. The license and configuration matched the initial Edition 4 files byte for byte.
-
 ### Added
 
-- Added a README starting point for first installation, profile replacement, configuration rollback and game-save recovery.
-- Documented how to restore a personal configuration using the installer’s off-device `original.cfg` backup. The game recovery procedure covers in-game saves and save states separately.
-- Added an archive integrity check with `unzip -t` alongside the configuration check.
+- Added installation and recovery paths for first-time users, existing setups and personal `original.cfg` backups. See the [current guide](README.md#start-here) for installation.
+- Added `unzip -t` to check the five-file archive containing `RetroArch_Apple_TV_4K_v5.8_Edition_4.pdf`, `README.md`, `CHANGELOG.md`, `LICENSE` and `retroarch.cfg`.
 
 ### Changed
 
-- Updated the README inventory to explain the purpose of each file and where to find the optional companion profiles.
-- Updated the configuration check and WebDAV transfer to use the published SHA-256 digest directly. Missing or modified input stopped the transfer before the first network request. The supplied 74-setting file has digest `650dc805bdb75b8ce57cd0b81a544f17839e28228577ec3cec0ba0f2cbf28b0a`.
-- Reorganized the release history by date and type of change while retaining the documentation revisions and the v5.4 through v5.8 configuration releases.
-- Standardized ZIP member dates and permissions. Packaging the same five files then produced an identical archive without local ownership metadata.
-
-### Fixed
-
-- Corrected PDF pages 4, 15 and 19 to match the five-file package. They described the direct configuration check, identified the file covered by the printed digest and gave the inventory. The README linked each page to the corresponding instructions.
-- Gave the README’s appendix heading for input bindings its own link target so the controller instructions and the list of settings can be addressed separately.
-- The transfer printed the original configuration’s backup path before replacing the remote file. Added recovery steps for failed uploads and failed read-back checks.
-- Clarified when to use the supplied-file installer and how to refresh the tvOS settings mirror after restoring a personal configuration.
-- Made the first-game save-state check conditional on core support. The recovery drill checked in-game progress with Auto Load State off and restored emulator states separately.
-- Corrected the shared frame-count setting for run-ahead and preemptive frames. Documented the two settings that control loading of optional companion configuration and core options.
-- Corrected the reading order of 22 inline PDF page references for assistive technology. Revised the shader and Apple gamepad source descriptions to match what the cited passages cover.
+- Made ZIP timestamps and permissions reproducible and omitted local ownership metadata.
+- Checked the supplied profile before any network request. Its SHA-256 was `650dc805bdb75b8ce57cd0b81a544f17839e28228577ec3cec0ba0f2cbf28b0a`.
 
 ### Removed
 
-- Removed the standalone `SHA256SUMS` manifest from the ZIP.
+- Removed the standalone `SHA256SUMS` file from the ZIP.
+
+### Fixed
+
+- Printed the backup path before replacement and documented recovery from failed uploads or mismatched downloads. Clarified how to refresh the tvOS settings copy.
+- Separated native saves from optional state tests. Corrected the shared frame count for run-ahead and preemptive frames and explained companion file loading.
+- Corrected the package details on pages 4, 15 and 19, the input appendix link and the reading order of 22 page references.
 
 ## Edition 4 (initial publication) - 2026-12-06
 
-The 19-page guide accompanied the global v5.8 configuration released on 2026-10-29. This initial ZIP contained six files. The sixth file was a manifest covering the other five. The fish transfer block passed eight local checks covering successful replacement, invalid input, an interrupted workflow and read-back failures.
-
 ### Added
 
-- Documented how to close content, back up the active profile, disable Save Configuration on Quit in the running app, replace the exact file, compare a new download and relaunch before saving personal settings. Added WebDAV error handling and rollback.
-- Mapped the tvOS cache directories and the global settings mirror. Added a one-game restore drill with separate checks for in-game saves and save states.
-- Documented regional Sega CD firmware, arcade archive dependencies and the limits of DAT name filtering. Added direct-launch, active-core, controller-port, hotkey and display checks. Hardware validation and optional per-core tuning follow the first successful game launch.
-- Included a configuration appendix with all 74 assignments in source order, its printed digest and the complete MIT license. Optional per-core profiles are available from the companion project. Readers supply their own authorized games and firmware.
+- Published a tagged 19-page guide with bookmarks, linked sources, all 74 v5.8 settings, the configuration digest and the MIT license. The six-file ZIP included a checksum manifest.
+- Mapped tvOS cache paths and the settings mirror. Added a one-game restore test, regional Sega CD firmware, arcade dependencies and DAT filtering limits.
+- Added checks for direct launch, active cores, controller ports, hotkeys and display settings.
 
 ### Changed
 
-- Rebuilt the PDF with tagged headings and tables, bookmarks, linked contents, page references, precise source locations and embedded fonts.
-- Aligned menu labels and save behavior with RetroArch 1.22.2. The global configuration retained its original bytes.
-
-### Fixed
-
-- Documented how to avoid the browser uploader’s numbered duplicate filenames and how to prevent the running app from overwriting a replacement profile on quit.
-- Corrected the duplicate text header and missing shortcut character in the earlier PDF.
+- Aligned menu and save instructions with RetroArch 1.22.2. The fish transfer procedure passed eight local checks.
 
 ### Removed
 
-- Removed macOS metadata from the distribution ZIP.
+- Removed macOS metadata from the archive.
+
+### Fixed
+
+- Explained how to avoid numbered duplicate uploads and prevent overwrites. Clarified when to turn off **Save Configuration on Quit** and why to relaunch before saving.
+- Repaired a duplicate PDF header and a missing shortcut character.
 
 ## PDF distribution revision 3 - 2026-12-06
 
-This documentation revision retained configuration release v5.8.
-
 ### Added
 
-- Restored the standalone `retroarch.cfg` with all 74 original assignments, byte for byte.
+- Restored the original standalone v5.8 `retroarch.cfg` with all 74 assignments.
 
 ### Changed
 
-- Replaced the README’s extraction instructions with direct deployment and checksum verification. Aligned the PDF procedure with this five-file package.
+- Replaced extraction steps with direct deployment and checksum verification for the five-file package.
 
 ## PDF distribution revision 2 - 2026-12-06
 
-This documentation revision used the existing v5.8 configuration release. The four files in its ZIP were the PDF, `README.md`, `CHANGELOG.md` and `LICENSE`. No Apple TV device test was performed for this revision.
-
 ### Added
 
-- Included the complete configuration in the README with extraction and SHA-256 verification instructions. All 74 assignments and the five historical configuration release entries were preserved.
+- Included all 74 settings, extraction steps and SHA-256 verification in the README of the four-file documentation ZIP.
 
 ### Changed
 
-- Improved PDF navigation, metadata, configuration readability, transfer verification and recovery guidance.
+- Improved navigation, configuration listings, transfer checks and recovery. No Apple TV test was recorded.
 
 ### Fixed
 
-- Distinguished the App Store minimum of tvOS 13 from the historical build target cited in the v5.7 entry. Clarified which target and controller claims reflected testing.
+- Distinguished the historical tvOS 11 build target from the tvOS 13 App Store minimum and qualified the controller claims.
 
 ## 5.8 - 2026-10-29
 
-The global profile and the companion `retroarch-configs` project released v5.8 together.
-
 ### Changed
 
-- Updated the README badge, the `retroarch.cfg` header and its companion version references from v5.7 to v5.8. The configuration body remained byte-identical across all 74 assignments.
-
-### Fixed
-
-- Standardized the US spelling of “behavior” in the Controllers and Troubleshooting sections.
-- Rewrapped a v5.7 changelog line beginning with `+` that Markdown rendered as a separate list item.
+- Paired the global profile with `retroarch-configs` v5.8. Updated the header and README while preserving all 74 assignments byte for byte.
 
 ### Removed
 
-- Dropped the v5.3 changelog entry under the five-release retention policy. This release retained v5.4–v5.8.
+- Dropped the v5.3 entry under the five-release history policy.
+
+### Fixed
+
+- Corrected a stray list item in the v5.7 notes and standardized US spelling.
 
 ## 5.7 - 2026-09-28
 
-Released alongside `retroarch-configs` v5.7 after checking the RetroArch v1.22.2 tag and upstream core, database and shader sources. The README contained 15,811 bytes and 295 lines.
-
-**Checks recorded for v5.7**
-
-- Compared all 74 keys with `configuration.c` at v1.22.2. The `libretro-common` parser in `config_file.c` loaded exactly those 74 keys.
-- Confirmed the mappings for theme 20 (Gray Dark), aspect ratio 22 (Core provided), menu combo 2 (L3 + R3) and integer scaling 1 (Overscale). The tvOS default combo was Down + Y + L1 + R1.
-- Checked the `coreaudio` driver in `BaseConfig.xcconfig` and the README’s menu labels against `msg_hash_us.h`.
-- Checked 13 System Names in `libretro-database/rdb`, the Arcade-only DAT and the single-pass `zfast-crt` and `lcd-grid-v2` shaders.
-- At the time of the audit, issues #16685, #18447 and #18286 were open. Issue #14201 was closed.
+The archived README contained 15,811 bytes and 295 lines.
 
 ### Added
 
-- Added `config/BIOS/fbneo/` and a Systems link to the arcade troubleshooting row. Linked the audio crackle row to Configuration.
+- Added `config/BIOS/fbneo/` to the directory tree and linked troubleshooting to the arcade and audio settings.
 
 ### Changed
 
-- Reworded the server security note, wrapped the Quick Start steps to the surrounding prose width and updated the README badge from v5.6 to v5.7.
-- Changed the prerequisites entry from tvOS 13 to 11 using the `RetroArchTV` build target in `project.pbxproj` at v1.22.2. PDF distribution revision 2 later distinguished this build target from the App Store requirement.
-- Updated the `retroarch.cfg` header and companion version references from v5.6 to v5.7. The header named tvOS 27 and RetroArch v1.22.x as targets. The 74-assignment body remained byte-identical.
-- Updated the headers and companion version references in all seven companion `.cfg` files. Reordered the video keys in `Mupen64Plus-Next.cfg` to match the global profile, labeled the FinalBurn Neo headers “Neo Geo/Arcade,” and updated the companion README badge and Quick Start wrapping.
-
-### Fixed
-
-- Corrected the Storage Persistence instructions and directory tree to use the v1.22.2 Directory label **Start Directory**. **File Browser** was the name of the User Interface submenu.
-- Applied the `cue chd` File Extensions filter to `segacd/` to keep `.bin` tracks out of playlists. With a core selected, Manual Scan otherwise accepted every extension supported by that core and pruned only files listed in an M3U.
-- Corrected the hotkey names to **Next Save State Slot**, **Previous Save State Slot** and **Fast-Forward (Toggle)**.
+- Updated the profile header for tvOS 27, RetroArch 1.22.x and companion v5.7. All 74 assignments passed the v1.22.2 parser unchanged.
+- Confirmed Gray Dark (20), Core provided (22), L3 + R3 (2), Overscale (1), CoreAudio and 13 system names.
+- Verified the single-pass `zfast-crt` and `lcd-grid-v2` shaders. Recorded the status of [controller reports](README.md#two-players) #16685, #18447 and #18286 (open) and frame-delay report #14201 (closed).
+- Cited the tvOS 11 build target in prerequisites. PDF distribution revision 2 later clarified the store requirement.
 
 ### Removed
 
-- Removed `config/.gitkeep` from the companion project.
-- Dropped the v5.2 changelog entry under the five-release policy, retaining v5.3–v5.7.
+- Dropped the v5.2 entry.
+
+### Fixed
+
+- Corrected **Start Directory**, **Next Save State Slot**, **Previous Save State Slot** and **Fast-Forward (Toggle)**.
+- Restricted the Sega CD scan to `cue chd` to keep individual `.bin` tracks out of playlists.
 
 ## 5.6 - 2026-09-26
 
-Released alongside `retroarch-configs` v5.6 after reviewing upstream source and Apple documentation. The README contained 15,570 bytes and 285 lines.
-
-**Checks recorded for v5.6**
-
-- Checked model A2737 against Apple article 101605, which identified it as the 64 GB Wi-Fi model without Ethernet. Checked the 500 KB `NSUserDefaults` limit in the *App Programming Guide for tvOS*.
-- Checked **Settings → Remotes and Devices → Bluetooth** in the *tvOS User Guide*. The MFi autoconfiguration mapped Menu Toggle to Home (button 16).
-- Checked supported extensions and BIOS names against `libretro-core-info` and verified that `zfast-crt` and `lcd-grid-v2` were single-pass shaders. All README links resolved, and the section counts totaled 74 configuration keys.
+The archived README contained 15,570 bytes and 285 lines.
 
 ### Changed
 
-- Updated the README badge, the `retroarch.cfg` header and the companion version references from v5.5 to v5.6. The global configuration body and its 74 assignments remained byte-identical.
-- Updated the headers and version references in all seven companion `.cfg` files. All seven `.opt` files remained byte-identical. The badge was the only change to the companion README.
-
-### Fixed
-
-- Documented that the file servers ran while RetroArch was in the foreground. GCDWebServer suspended them in the background by default.
-- Replaced the router-firewall suggestion with VLAN isolation. The earlier advice did not address direct traffic between hosts on the same LAN.
-- Corrected the VRR explanation using `runloop.c` at v1.22.2. With `vrr_runloop_enable` set to true, the runloop skipped audio timing-skew synchronization and paced on video. In `audio_driver.c`, `audio_rate_control` alone gated Dynamic Rate Control.
-- Clarified when tvOS could purge the cache (while RetroArch was closed) and the documented controller limits (four controllers, or one with a Bluetooth audio accessory connected). Updated the controller troubleshooting row accordingly.
-- Corrected the Neo Geo BIOS location in Systems to the core-info firmware path `fbneo/neogeo.zip`.
+- Updated the header for companion v5.6 without changing the 74 settings. Identified A2737 as the 64 GB Wi-Fi model without Ethernet.
 
 ### Removed
 
-- Dropped the v5.1 changelog entry under the five-release policy, retaining v5.2–v5.6.
+- Dropped the v5.1 entry.
+
+### Fixed
+
+- Corrected the Neo Geo BIOS location to `fbneo/neogeo.zip`.
+- Distinguished video pacing under VRR from dynamic audio rate control. Clarified cache eviction while the app is closed and the documented 500 KB `NSUserDefaults` limit.
+- Recorded the earlier limit of four controllers, or one with Bluetooth audio. Identified the MFi Home binding on button 16.
+
+### Security
+
+- Clarified that the file servers normally suspend in the background. Recommended VLAN isolation because a router firewall may leave same-LAN traffic unrestricted.
 
 ## 5.5 - 2026-09-26
 
-Released alongside `retroarch-configs` v5.5 following a review of upstream changes and tvOS 27. The release notes recorded tvOS 27 general availability on 2026-09-14, support for second- and third-generation Apple TV 4K and a successful on-device RetroArch launch. They identified RetroArch v1.22.2, dated 2025-11-20, as the cited version at that time. The README contained 15,262 bytes and 282 lines.
-
-**Checks recorded for v5.5**
-
-- Checked 74 keys against `configuration.c` at v1.22.2. Of those keys, the upstream `master` branch then replaced only `video_hdr_enable` with `video_hdr_mode`.
-- Verified Restore Default Config in `Settings.bundle/Root.plist` and `ui_cocoatouch.m`. Checked `BaseConfig.xcconfig` for inclusion of **Update Core Info Files** in App Store builds.
-- Checked 13 System Names in `libretro-database/rdb`, the FBNeo Arcade-only DAT and the `zfast-crt` and `lcd-grid-v2` presets. At that point FBNeo’s `libretro.cpp` found `neogeo.zip` in the system root.
-- Issues #16685, #18447 and #18286 were open at the time. The release cited Apple forum thread 715012 for tvOS reserving the controller’s Home button.
+The archived README contained 15,262 bytes and 282 lines.
 
 ### Added
 
-- Added a troubleshooting entry for **tvOS Settings → Apps → RetroArch → Restore Default Config**. It explained that, on the next launch, RetroArch renamed `config/retroarch.cfg` to `RetroArch-HHmm-yyMMdd.cfg`, cleared the `NSUserDefaults` mirror and loaded defaults with the Down + Y + L1 + R1 menu combo.
-- Added the 8BitDo Pro 2’s D pairing mode to Controllers.
+- Added **Restore Default Config** for lockouts. On relaunch, RetroArch renamed the file to `RetroArch-HHmm-yyMMdd.cfg`, cleared the settings mirror and restored **Down + Y + L1 + R1**.
+- Added 8BitDo Pro 2 pairing in D mode.
 
 ### Changed
 
-- Raised the documented target from tvOS 26 to tvOS 27 in the README introduction, Prerequisites and `retroarch.cfg` header. Updated the badge, header and companion version references from v5.4 to v5.5. The configuration body remained byte-identical across all 74 assignments.
-- Updated the headers and companion version references in all seven companion `.cfg` files. Updated the companion README’s tvOS target, Angrylion label and Mupen driver note.
+- Raised the target from tvOS 26 to 27 after its 2026-09-14 release. Recorded an on-device RetroArch launch and retained all 74 settings for companion v5.5.
+- Cited 2025-11-20 for RetroArch 1.22.2. The [US App Store](https://apps.apple.com/us/app/retroarch/id6499539433?platform=tv) dates the release to 2025-11-18.
+- Distinguished `video_hdr_enable` in 1.22.2 from `video_hdr_mode` in the development branch.
+
+### Removed
+
+- Dropped the Guest-Dr-Venom recommendation after the preset left the shader collection. Removed the v5.0 history entry.
 
 ### Fixed
 
-- Corrected the Online Updater labels in Quick Start step 2 to **Update Assets**, **Update Core Info Files**, **Update Databases** and **Update Slang Shaders**.
-- Corrected the header note in the companion `Mupen64Plus-Next.opt`. The other six `.opt` files remained byte-identical.
-
-### Removed
-
-- Dropped Guest-Dr-Venom from the shader recommendations after the preset left `libretro/slang-shaders`.
-- Removed `config/.gitkeep` from the companion project.
-- Dropped the v5.0 changelog entry under the five-release policy, retaining v5.1–v5.5.
+- Matched Online Updater labels to **Update Assets**, **Update Core Info Files**, **Update Databases** and **Update Slang Shaders**.
 
 ## 5.4 - 2026-09-05
 
-Released alongside `retroarch-configs` v5.4. This release expanded the guide while retaining its existing features and all 74 global configuration assignments. The README contained 14,927 bytes and 282 lines.
-
-**Checks recorded for v5.4**
-
-- Verified every System Name against `libretro-database/rdb` and the DAT filename against `FBNeo/dats`.
-- Checked **Manual Scan**, **System Name**, **Default Core**, **File Extensions**, **Arcade DAT File**, **Arcade DAT Filter**, **Scan Inside Archives**, **Start Scan** and **Remove Core Preset** against `intl/msg_hash_us.h` at v1.22.2.
+The archived README contained 14,927 bytes and 282 lines.
 
 ### Added
 
-- Added a System Name (Manual Scan) column to the Systems table with libretro-database names for all eight systems then listed.
-- Documented Manual Scan’s **Content Directory**, **System Name**, **Default Core** and **Start Scan** steps. Included separate File Extensions for `pce/`, disabled archive scanning for arcade, specified the FBNeo Arcade-only DAT and Arcade DAT Filter, and recommended `.chd`.
-- Added nine troubleshooting rows, each linking the symptom and fix to the relevant section.
-- Added the IP address location (**tvOS Settings → Network**) to Quick Start step 1, the XMB Gray Dark relaunch cue to step 3 and the Manual Scan link to step 5.
-- Documented Linux transfers using Dolphin (`webdav://`), GNOME Files (`dav://`) and `curl -T`. Added `playlists/` and `screenshots/` to the directory tree, playlists to the cache purge list and **Remove Core Preset** to Shaders.
-- Added a core-options check, a Systems cross-reference, a `global_core_options` note and per-game `.opt` and removal paths to the companion README.
+- Added Manual Scan names for eight systems, the PC Engine extension filter, CHD guidance and the FinalBurn Neo Arcade-only DAT filter with archive scanning off.
+- Added nine troubleshooting entries, the TV’s IP address location and the XMB Gray Dark relaunch check.
+- Added Linux WebDAV instructions for Dolphin, GNOME Files and curl. Documented playlist and screenshot paths, playlist eviction and **Remove Core Preset**.
 
 ### Changed
 
-- Updated the README badge, `retroarch.cfg` header and companion version references from v5.3 to v5.4. The global configuration body remained byte-identical.
-- Updated the headers and companion version references in all seven companion `.cfg` files. All seven `.opt` files remained byte-identical.
+- Paired the header with companion v5.4 and preserved all 74 global settings.
 
 ### Removed
 
-- Dropped the v4.6 changelog entry under the five-release policy, retaining v5.0–v5.4.
+- Dropped the v4.6 entry.
